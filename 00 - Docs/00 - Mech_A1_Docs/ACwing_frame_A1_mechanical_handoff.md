@@ -27,9 +27,9 @@ bigger pack only needs a new tray (3.4–4.4 g of PETG), not a new frame.
 
 | Tray | Battery (1S LiPo) | Battery size W × L × H | Tray mass | Drone mass* | T/W* | Flight time vs the preliminary draft + 400 mAh* | First frame mode |
 |---|---|---|---|---|---|---|---|
-| T400 | 400 mAh, 11.5 g | 20 × 40 × 8 | 3.42 g | ≈ 71.6 g | 1.96 | × 0.73 | 85.9 Hz** |
-| T800 | 800 mAh, ≈ 22 g | 25 × 45 × 9 | 3.82 g | ≈ 82.6 g | 1.69 | × 1.18 | 85.6 Hz** |
-| T1200 | 1200 mAh, ≈ 30 g | 30 × 64 × 8 | 4.39 g | ≈ 91.0 g | 1.54 | × 1.53 | 91.1 Hz** |
+| T400 | 400 mAh, 11.5 g | 20 × 40 × 8 | 3.42 g | ≈ 71.7 g | 1.95 | × 0.73 | 85.9 Hz** |
+| T800 | 800 mAh, ≈ 22 g | 25 × 45 × 9 | 3.82 g | ≈ 82.7 g | 1.69 | × 1.17 | 85.6 Hz** |
+| T1200 | 1200 mAh, ≈ 30 g | 30 × 64 × 8 | 4.39 g | ≈ 91.1 g | 1.54 | × 1.52 | 91.1 Hz** |
 
 \* Indoor configuration (ESC 1S rev A + FC rev A + Flow rev A in the tray pocket, no GPS), boards 1.0 mm, electronics cover
 (2.8 g), **rev M of 2026-11-15** (trays carry the flow board, §15). Mass budget and lightening options: `ACwing_Mech_A1_weight_study.md`.
@@ -42,15 +42,15 @@ Rev M (§15): the first modes are the motor pods bouncing; the closed battery bo
 - The reference is the preliminary draft (battery bay fused to the frame) with the 400 mAh pack, ≈ 58 g.
 
 Cost of interchangeability, compared with the preliminary draft (frame 15.55 g):
-- frame 18.11 g (rev M, §15: body + 4 baskets + 4 cups; 18.10 g one-piece in rev R, §14): 2.6 g more than the frame of the preliminary draft
+- frame 19.03 g (rev M, §15: body + 4 baskets + 4 cups; 18.10 g one-piece in rev R, §14): 2.6 g more than the frame of the preliminary draft
   (16.67 g in §13, 17.63 g on 2026-11-12, 15.55 g with the A2 rings of 2026-11-08, 14.95 g at RM 51 with the closed rings);
 - tray as in the table above;
-- 4 M2 nuts + 4 M2 × 6 A4 tray screws ≈ 1.1 g; since rev M also 8 M2 × 6 ear screws + nuts ≈ 1.4 g and 4 S0 spacers 0.24 g
+- 4 tray inserts in the body + 4 M2 × 6 alloy steel tray screws ≈ 0.8 g; since rev M also 8 M2 × 5 alloy steel ear screws + nuts ≈ 1.4 g and 4 S0 spacers 0.24 g
   (estimates, see the BoM).
 
-Net mass overhead: **+7.0 g (T400), +7.3 g (T800), +7.9 g (T1200)** (1.1 g of it is the print-first guards, 1.43 g the
-rev R ring beam and longer holders); rev M adds ≈ 1.2 g (ear hardware, S0 spacers, longer stack screws) minus 0.3–0.55 g
-on the trays, which now also replace the flow board cover.
+Net mass overhead: **+8.4 g (T400), +8.7 g (T800), +9.3 g (T1200)** (1.1 g of it is the print-first guards, 1.43 g the
+rev R ring beam and longer holders); rev M adds ≈ 0.5 g (ear hardware, S0 spacers, longer stack screws; titanium basis)
+minus 0.3–0.55 g on the trays, which now also replace the flow board cover.
 
 ## 1. Core A1 (changes from the preliminary draft)
 
@@ -631,13 +631,13 @@ then the model.
 
 | Part | Files | Mass (PETG, solid) | Print |
 |---|---|---|---|
-| Body | `01 - Frame/Frame_A1/ACwing_Frame_A1_body.stl` | 4.93 g | deck on the bed |
-| Guard basket × 4 | `…_basket_FL / FR / RL / RR.stl` | 1.75 g each | guard top on the bed |
+| Body | `01 - Frame/Frame_A1/ACwing_Frame_A1_body.stl` | 5.17 g | deck on the bed |
+| Guard basket × 4 | `…_basket_FL / FR / RL / RR.stl` | 1.92 g each | guard top on the bed |
 | Motor cup × 4 | `…_cup_FL / FR / RL / RR.stl` | 1.55 g each | foot flange on the bed |
-| **Frame** | | **18.11 g** (rev R 18.10 g) | 256 × 256 plate: `Prints/ACwing_Mech_A1_01_Frame_set_plate_256x256_PETG.stl` |
+| **Frame** | | **19.03 g** (rev R 18.10 g) | 256 × 256 plate: `Prints/ACwing_Mech_A1_01_Frame_set_plate_256x256_PETG.stl` |
 
 - **Body.** Flat deck (z −6.2 … −5.0) with four lobes on the axes that carry the basket ears; stack bosses (top z −1.5),
-  ring beam (rails x ±20, deck ribs, tip beams 4.5 mm wide from the bosses to the lobes), 4 tray pads with M2 nut seats,
+  ring beam (rails x ±20, deck ribs, tip beams 4.5 mm wide from the bosses to the lobes), 4 tray pads with hot-melt inserts (set from the deck underside),
   8 ear pads, a wire gutter per motor on the deck, cable C slot, cable D slot in the rear lobe (the rear tip beam is
   split in two rails around it), blind pin holes for the cup struts.
 - **Guard basket.** The rev R wave guard (C ring, open toward the body), with two **ears** at φ ±46° (45° shoulders
@@ -646,8 +646,9 @@ then the model.
 - **Motor cup.** The rev R holder bore (TPU sleeve, snap windows at ±90°), foot flange at z −30, floor with a 45° cone
   under it and the lead channel, and a **strut** from the flange up to the underside of the deck at the rail end
   (± 19.5, ± 9.4), located by a Ø1.5 pin in a blind hole. The strut works in compression under thrust.
-- **Joint body – basket.** 2 × M2 × 6 (titanium or A4) per basket, from the top through the ear and the body pad, nut
-  under the deck. The cups are pushed up into the claws until they snap; the strut pin then sits in the deck.
+- **Joint body – basket.** 2 × M2 × 5 (alloy steel 10.9 / 12.9, A4 acceptable) per basket, from the top through a Ø3.9 head bore in the
+  shoulder, the ear and the body pad, into an M2 nut held in a hex pocket under the deck (0.9 mm deep). The screw sits 3°
+  toward the body from the ear centre and the lead drop 3.5° the other way, so the head clears the lead drop (wall 1.5 mm). The cups are pushed up into the claws until they snap; the strut pin then sits in the deck.
 
 **Why 2 rods + 1 strut (the "3 per motor").** With 3 rods all on the guard ring the frame was soft: motor thrust 2 N →
 2.41 mm, first mode 52 Hz. The ring is not tied to the body: the whole basket hinges about the line through its two ears,
@@ -680,7 +681,7 @@ gone):
 - **flow pocket** under the floor: the board slides in from +X, sensor side down, back flat on the two floor bosses
   (inserts), held by 2 × M2 × 6 nylon from below through the pocket floor; lens Ø6, ToF window 3.0 × 5.4 and LED Ø1.2
   as on the old cover; the connector edge stays open for the plugs; floor 3.3 mm under the sensor face (sliding clearance);
-- **4 posts** to the body pads, M2 × 6 from below into the nuts in the body;
+- **4 posts** to the body pads, M2 × 6 from below into hot-melt inserts in the body;
 - printed **upside down** (wall tops, lugs and posts on the bed), no supports: the floor strips and the pocket floor are
   bridges (21.6 / 26.6 / 31.6 mm on T400 / T800 / T1200, pocket 22.7 mm).
 
@@ -697,7 +698,7 @@ now the motor pods bouncing (pairs in / out of phase), then the guard rings from
 
 | | Rev R | **Rev M** |
 |---|---|---|
-| Frame, solid | 18.10 g (1 part) | **18.11 g** (9 parts) |
+| Frame, solid | 18.10 g (1 part) | **19.03 g** (9 parts) |
 | First / second mode | 90.4 / 139.7 Hz | 85.9 / 89.3 Hz (pods), rings from 104 Hz |
 | Motor thrust 2 N | 1.00 mm | 1.11 mm |
 | Outer push 5 N (φ 180) | 4.27 mm | 4.85 mm |
@@ -733,13 +734,33 @@ where cable C drops through the deck slot (wire on wire, 0.09 mm³, accepted).
 
 ![Drone with T1200](Renders/ACwing_Mech_A1_T1200_drone_raytrace.png)
 
-**Assembly order.** Body: press the 4 stack inserts and the 4 tray nuts. Baskets: thread the motor leads (cup floor →
-channel → lead rod → ear → gutter) before soldering; screw each basket to the body (2 × M2 × 6 + nut). Cups: sleeve and
+**Assembly order.** Body: set the 4 stack inserts and the 4 tray inserts (deck underside); nuts in the 8 hex pockets. Baskets: thread the motor leads (cup floor →
+channel → lead rod → ear → gutter) before soldering; screw each basket to the body (2 × M2 × 5 into the nuts). Cups: sleeve and
 motor in, push the cup up into the claws until it snaps (strut pin in the deck hole). Stack: S0, ESC, S1, balls, FC,
 (S2, GPS), cover, M2 × 18 / × 30. Tray: flow board in from +X, 2 × M2 × 6 nylon, pack in, foam, tray on with 4 × M2 × 6.
 
 **Files.** Frame parts in `01 - Frame/Frame_A1/` (the rev R core is retired); trays in `02 - Mounts/Battery_Trays_A1/`
 (same names, new parts); `02 - Mounts/Flow_Cover_A1/` removed; spacers `ACwing_Stack_Spacers_A1_S0x4_S1x4_S2x4.stl`;
 print copies in `Prints/` (01a body, 01b baskets, 01c cups, 01 whole set on one plate); `STEP/Parts/` (faceted, body
-40k, baskets 20k, cups and trays as meshed); assembly STEP with S0, ear and tray nuts and the new screws; data, macro,
+40k, baskets 20k, cups and trays as meshed); assembly STEP with S0, the ear screws and nuts, the tray inserts and the new screws; data, macro,
 BoM, checks and FE JSON updated.
+
+**Update 2026-11-15 evening: fasteners.** The tray pads of the body grow to z −2.2 and take **hot-melt inserts** from the
+deck underside (seat Ø2.8 × 3.4), so the tray screws (M2 × 6) need no loose nuts. The ear screws become **M2 × 5** into nuts
+held in **hex pockets** under the deck. A screw-head check found that the ISO 7380 head (Ø3.5) did not fit under the ear
+shoulder and touched the lead drop: the shoulder now has a Ø3.9 head bore, the screw moved 3° toward the body and the lead
+drop 3° away from it (ear screws and nuts ≥ 0.4 mm from the leads). Body 5.17 g, baskets 1.92 g, frame 19.03 g; the ear screws and nuts are now
+part of the interference checks. Use titanium screws for the stack, the ears and the tray (A4 acceptable away from the
+FC); nylon only for the flow board (no structural load). *Superseded 2026-11-16, see "screw material" below.*
+
+**Update 2026-11-16: ear walls.** In Bambu Studio the ear screw hole broke out of the ear edge (0.1 mm wall toward the
+outside) and the head bore left thin slivers on the shoulder slope, which the slicer reported as floating regions on all
+four baskets. Ears now ±8° wide (were ±5°) with the plate running to r 35.4 (0.8 mm past the shoulder base, which stays at
+r 34.6 for the ESC USB-C clearance); the head bore is a slot open on the outer slope; body pads ±9.5° to r 36.2; the
+lead gutter starts at y 6.3 (0.9 mm from the screw hole). Every wall around the ear hole, the pad hole and the nut pocket
+is ≥ 0.8 mm; the Bambu Studio slicer (CLI) reports no floating region. Baskets 1.92 g, frame 19.03 g.
+
+
+**Update 2026-11-16: screw material.** The screws will be **alloy steel** instead of titanium. Alloy steel (10.9 / 12.9) is ferromagnetic, so it is used only where it is far from the compasses: the 8 ear screws (r ≈ 33 mm, z −2.6) and the 4 tray screws (under the deck). The 4 stack screws pass through the FC next to its compass (and next to the GPS compass with the GPS option): use **A4 stainless** there (non-magnetic, same mass as steel). Nuts stay A4, the flow board screws nylon. Mass against the titanium basis: stack +0.88 g, ears +0.32 g, tray +0.20 g → **+1.4 g**: drone T400 ≈ 73.1 g (T/W 1.92), T800 ≈ 84.1 g, T1200 ≈ 92.5 g. Calibrate the magnetometers with every screw in place.
+
+**Update 2026-11-18: screws from cheap kits.** The A4 / ISO 7380 BoM was too expensive. New sourcing (Amazon.it, `ACwing_Mech_A1_screws_kit.xlsx`): one **M2 button-head kit** in black carbon steel (Moqinai, 1520 pcs: M2 × 4/6/8/10/12/16/20, nuts, washers) for the ears, the tray and the nuts, and **nylon DIN 84 M2 × 20** for the stack (non-magnetic, next to the FC compass). The kits have no M2 × 5 and no M2 × 18, so: ears **M2 × 6** (tip z −8.6, 1.4 mm clear of the frame, 1.5 mm of the T1200 tray, 2.5 mm of the leads); stack **M2 × 20** with the cover seat **0.4 mm higher** (z 14.3, tip −5.7: 3 mm in the insert, 0.5 mm above the T800 tray wall). Cover: counterbore Ø4.0 → Ø4.4 (kit heads, DIN 84 dk 3.8), posts Ø5.0 → Ø6.0 (0.8 mm wall), indoor 2.92 g, GPS 4.48 g (`cover_P2.py`). Assembly checks T800 indoor and T400 GPS: no new overlaps; cover – FC 1.04 mm (was 1.36), other cover gaps unchanged. Measure the kit button heads before use: the ear head bore is Ø3.9, heads up to 3.7 mm fit. Mass against the 2026-11-16 basis: stack −1.72 g (nylon), ears +0.16 g, cover +0.13 g → **−1.4 g**: T400 ≈ 71.7 g (T/W 1.95), T800 ≈ 82.7 g, T1200 ≈ 91.1 g. With the steel M2 × 20 of the kit in the stack instead of nylon: +1.7 g and a magnetic stack.
