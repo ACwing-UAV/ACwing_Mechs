@@ -4,7 +4,7 @@ The screws of the first parts list had no single supplier. Here the frame is ada
 bought, instead of the other way round. **State: all eight changes are in the 3D model since 2026-12-27.** The model is
 not in this repository. Nothing has been printed or tested.
 
-**Print only from an export of 2026-12-27 22:00 or later, and only after measuring the kits:** the model assumes nylon heads up
+**Print only from an export of 2026-12-27 22:30 or later, and only after measuring the kits:** the model assumes nylon heads up
 to 6.0 mm (pocket 6.4), standoffs and nylon nuts 5.5 mm wide (pocket 5.8). The guard post P13 and the brass sleeve H13 are gone.
 
 ## What to buy
