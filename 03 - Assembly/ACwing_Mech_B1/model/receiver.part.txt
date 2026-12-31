@@ -1,0 +1,13 @@
+partdown 2
+part "ELRS receiver with cable tie (envelope)" {
+  bought
+  // Largest receiver allowed for: 20 x 13 x 5 mm
+  mass 2 g
+  color "#2b4a3a"
+  sketch board_plan on xy { board = rect(20, 13, corner: 0.8) }
+  board = extrude(board_plan, 5)
+  // Tie round receiver and tail, in the two side notches
+  sketch tie_side on xz(-0.0) { tie = polygon([[-10.9, -1], [-10.9, 6], [10.9, 6], [10.9, -1], [8, -3.3], [-8, -3.3]]) - polygon([[-9.95, -0.6], [-9.95, 4.95], [9.95, 4.95], [9.95, -0.6], [7.1, -0.6], [7.1, -2.45], [-7.1, -2.45], [-7.1, -0.6]]) }
+  tie = extrude(tie_side, 2.5, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

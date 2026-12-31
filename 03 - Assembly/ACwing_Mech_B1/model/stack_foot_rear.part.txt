@@ -1,0 +1,46 @@
+partdown 2
+part "Stack foot, rear" {
+  material "ASA"
+  color "#24282d"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PC"
+  // why: ASA or PC, because the ESC next to it reaches 71 to 85 C and PETG goes soft near 75 C.
+  // Carries the 30.5 mm hole pattern of the boards on the 45 mm screws that also hold the arms. One in front, one behind
+  param esc_z: length = 5 in 5..8 "ESC underside above the plate"
+  param pad_t: length = 1.6 in 1.4..2.4 "Floor under the nut"
+  param hex_af: length = 5.8 in 5.5..6.2 "Nut pocket, 0.3 wider than the nylon M3 nut measured"
+  param head_d: length = 6.4 in 5.8..6.8 "Head pocket, 0.3 wider than the nylon M3 head measured"
+  param groove: length = 1.5 in 1.2..2 "Comb groove, a little less than the wire"
+  let c = 22.5
+  let e = 15.25
+  let k = hex_af / 1.7320508
+
+  // Links from the arm screws to the board posts, and the beam of the comb
+  sketch link_plan on xy {
+    links = slot(from: [c, c], to: [e, e], width: 8) + slot(from: [-c, c], to: [-e, e], width: 8)
+    beam = rect(2 * c, 2.8, center: [0, 25.6])
+  }
+  links = extrude(link_plan, 2.4)
+  sketch pad_plan on xy { pads = repeat(circle(d: 9.2), at: [[c, c], [-c, c]]) }
+  pads = extrude(pad_plan, 3.6)
+  // Posts taper to 6.6 mm: the ESC allows at most 6.8 mm of contact round its holes
+  sketch post_low on xy { posts = circle(d: 9, center: [e, e]) }
+  sketch post_high on xy(3.2) { posts = circle(d: 6.6, center: [e, e]) }
+  cone = loft([post_low, post_high])
+  sketch post_top on xy(3.1) { posts = circle(d: 6.6, center: [e, e]) }
+  post = extrude(post_top, esc_z - 3.1)
+  left_post = mirror(cone + post, across: yz)
+  // Comb: one groove per motor wire, in line with the ESC pads, takes the pull before it reaches the solder
+  sketch comb_plan on xy(2.2) {
+    teeth = rect(25, 2.8, center: [0, 25.6], corner: 0.5) - repeat(rect(groove, 4), at: [[2.1, 25.6], [5.87, 25.6], [9.64, 25.6], [-2.1, 25.6], [-5.87, 25.6], [-9.64, 25.6]])
+  }
+  comb = extrude(comb_plan, 5.6)
+  sketch bore_plan on xy(20) { bores = repeat(circle(d: 3.2), at: [[c, c], [-c, c], [e, e], [-e, e]]) }
+  bores = cut(bore_plan, depth: 21)
+  sketch head_plan on xy(2.2) { heads = repeat(circle(d: head_d), at: [[e, e], [-e, e]]) }
+  heads = cut(head_plan, depth: 3)
+  sketch nut_plan on xy(3.7) { nuts = repeat(polygon([[0.866 * k, 0.5 * k], [0, k], [-0.866 * k, 0.5 * k], [-0.866 * k, -0.5 * k], [0, -k], [0.866 * k, -0.5 * k]]), at: [[c, c], [-c, c]]) }
+  nuts = cut(nut_plan, depth: 3.7 - pad_t)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 25, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

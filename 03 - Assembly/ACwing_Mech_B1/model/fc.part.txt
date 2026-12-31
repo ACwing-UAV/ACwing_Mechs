@@ -1,0 +1,80 @@
+partdown 2
+part "ACwing FC rev A" {
+  bought
+  mass 11 g
+  color "#5650c4"
+  // Every larger component is a box of its real size from ACwing_FC.step (31 December 2026). Mass is an estimate of the electronics handover
+  sketch board_plan on xy { board = rect(46, 46, corner: 3.5) }
+  board = extrude(board_plan, 1.0)
+  holes = hole(board.end, at: [[15.25, 15.25], [-15.25, 15.25], [-15.25, -15.25], [15.25, -15.25]], d: 4.0)
+  sketch chip_t0_plan on xy(0.95) { s = rect(16, 16, center: [0, 0]) + rect(2.9, 2.8, center: [5, -12]) + rect(2.5, 4, center: [18.9, -9.3]) + rect(2.9, 2.8, center: [14.5, -3.62]) + rect(2.8, 2.9, center: [14.25, 9.25]) }
+  chip_t0 = extrude(chip_t0_plan, 1.55)
+  sketch chip_t1_plan on xy(0.95) { s = rect(5, 2.7, center: [3.5, 12]) }
+  chip_t1 = extrude(chip_t1_plan, 2.3)
+  sketch chip_t2_plan on xy(0.95) { s = rect(2, 2, center: [-20, -20.4]) }
+  chip_t2 = extrude(chip_t2_plan, 1.05)
+  sketch plug_t3_plan on xy(0.95) { s = rect(8.25, 4.95, center: [-5.34, -19.95]) }
+  plug_t3 = extrude(plug_t3_plan, 4.3)
+  sketch chip_t4_plan on xy(0.95) { s = rect(2.5, 3, center: [-11, 9.5]) + rect(2.5, 3, center: [15, -9.25]) + rect(11, 7.3, center: [-17.45, 3.4]) + rect(8.44, 7.3, center: [-16.17, 3.4]) }
+  chip_t4 = extrude(chip_t4_plan, 1.3)
+  sketch plug_t5_plan on xy(0.95) { s = rect(10, 4.25, center: [5.9, 20.31]) + rect(10, 4.25, center: [-5.9, 20.31]) + rect(4.25, 6, center: [20.31, 6.6]) + rect(4.25, 6, center: [20.31, -1.4]) }
+  plug_t5 = extrude(plug_t5_plan, 2.95)
+  sketch metal_t6_plan on xy(0.95) { s = rect(8.94, 7.3, center: [4.75, -19.7]) }
+  metal_t6 = extrude(metal_t6_plan, 3.21)
+  sketch chip_t7_plan on xy(0.95) { s = rect(6.7, 4.2, center: [4.75, -21.1]) }
+  chip_t7 = extrude(chip_t7_plan, 2.05)
+  sketch plug_b8_plan on xy(0.05) { s = rect(8.25, 4.95, center: [-5.34, -19.95]) }
+  plug_b8 = extrude(plug_b8_plan, 4.38, down: true)
+  sketch chip_b9_plan on xy(0.05) { s = rect(6.5, 7, center: [3.75, 18.25]) + rect(2.8, 2.9, center: [-2.25, -1.75]) + rect(3.2, 1.6, center: [-10.15, 2.95]) + rect(3.2, 1.6, center: [-12.03, 5.65]) + rect(2.9, 2.8, center: [9.5, 12.5]) + rect(2.8, 2.9, center: [-1.25, -13.25]) + rect(3.2, 1.6, center: [-12.5, 21]) + rect(1.6, 3.2, center: [-1.65, 17.55]) + rect(3.2, 1.6, center: [-7.55, 16.5]) + rect(2.9, 2.8, center: [-7.5, -14.25]) }
+  chip_b9 = extrude(chip_b9_plan, 1.8, down: true)
+  sketch chip_b10_plan on xy(0.05) { s = rect(3, 2.5, center: [-2, -8.5]) + rect(2.5, 3, center: [3.75, -13.25]) }
+  chip_b10 = extrude(chip_b10_plan, 0.8, down: true)
+  sketch chip_b11_plan on xy(0.05) { s = rect(3, 2.5, center: [10.75, 20.5]) + rect(2.5, 3, center: [-16.5, 8]) + rect(5, 6.4, center: [-4.75, 11.25]) }
+  chip_b11 = extrude(chip_b11_plan, 1.3, down: true)
+  sketch chip_b12_plan on xy(0.05) { s = rect(2.98, 3, center: [20, 9.5]) + rect(3, 2.98, center: [14.25, 6.75]) }
+  chip_b12 = extrude(chip_b12_plan, 1.05, down: true)
+  sketch chip_b13_plan on xy(0.05) { s = rect(5.68, 5.48, center: [-4.75, 4.28]) }
+  chip_b13 = extrude(chip_b13_plan, 5.3, down: true)
+  sketch metal_b14_plan on xy(0.05) { s = rect(16.16, 13.86, center: [14.6, -3.25]) }
+  metal_b14 = extrude(metal_b14_plan, 1.82, down: true)
+  sketch chip_b15_plan on xy(0.05) { s = rect(2.7, 5, center: [-9.7, 10.45]) }
+  chip_b15 = extrude(chip_b15_plan, 2.3, down: true)
+  sketch chip_b16_plan on xy(0.05) { s = rect(4, 4, center: [4.2, 11.3]) }
+  chip_b16 = extrude(chip_b16_plan, 3.05, down: true)
+  color chip_t0.end "#26282c"
+  color chip_t0.sides "#26282c"
+  color chip_t1.end "#26282c"
+  color chip_t1.sides "#26282c"
+  color chip_t2.end "#26282c"
+  color chip_t2.sides "#26282c"
+  color plug_t3.end "#f0efe8"
+  color plug_t3.sides "#f0efe8"
+  color chip_t4.end "#26282c"
+  color chip_t4.sides "#26282c"
+  color plug_t5.end "#f0efe8"
+  color plug_t5.sides "#f0efe8"
+  color metal_t6.end "#b9bec4"
+  color metal_t6.sides "#b9bec4"
+  color chip_t7.end "#26282c"
+  color chip_t7.sides "#26282c"
+  color plug_b8.end "#f0efe8"
+  color plug_b8.sides "#f0efe8"
+  color chip_b9.end "#26282c"
+  color chip_b9.sides "#26282c"
+  color chip_b10.end "#26282c"
+  color chip_b10.sides "#26282c"
+  color chip_b11.end "#26282c"
+  color chip_b11.sides "#26282c"
+  color chip_b12.end "#26282c"
+  color chip_b12.sides "#26282c"
+  color chip_b13.end "#26282c"
+  color chip_b13.sides "#26282c"
+  color metal_b14.end "#b9bec4"
+  color metal_b14.sides "#b9bec4"
+  color chip_b15.end "#26282c"
+  color chip_b15.sides "#26282c"
+  color chip_b16.end "#26282c"
+  color chip_b16.sides "#26282c"
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 1.0], z: [0, 0, 1], x: [1, 0, 0])
+}

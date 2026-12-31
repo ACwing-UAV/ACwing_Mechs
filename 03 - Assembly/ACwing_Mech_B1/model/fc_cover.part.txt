@@ -1,0 +1,68 @@
+partdown 2
+part "Electronics cover" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 2, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Same cover indoors and outdoors. Drawn from the FC's bottom face, z 0; the board top is at 1.0.
+  // Prints upside down, roof on the bed: 0.4 mm anthracite with the marks left open, 0.4 mm white, then anthracite again
+  param size: length = 50 in 49..52 "Outside width"
+  param corner_r: length = 5.5 in 4..8 "Corner, the 3.5 of the boards and the gap"
+  param roof_z: length = 8.6 in 8..14 "Roof top above the FC bottom"
+  param roof_t: length = 0.8 in 0.8..1.6 "Roof, two layers of face colour and two of white"
+  param face_t: length = 0.4 in 0.2..0.6 "Depth of the marks"
+  param wall: length = 0.84 in 0.8..1.7 "Skirt, two lines"
+  param skirt_z: length = 0.8 in 0.2..5 "Skirt edge above the FC bottom; it must not reach below the board, the ESC needs the air"
+  param bevel: length = 1.2 in 0..3 "Bevel round the roof"
+  param head_d: length = 6.4 in 5.8..6.8 "Pocket for the nylon M3 head, 0.3 wider than the head measured"
+  let c = 15.25
+
+  sketch shell_plan on xy(skirt_z) { shell = rect(size, size, corner: corner_r) }
+  shell = extrude(shell_plan, roof_z - skirt_z)
+  rim_bevel = chamfer(edges(shell.end, shell.sides), bevel)
+  sketch room_plan on xy(roof_z - roof_t) { room = rect(size - 2 * wall - 1.6, size - 2 * wall - 1.6, corner: corner_r - wall - 0.8) }
+  sketch room_low on xy(roof_z - roof_t - 0.8) { room = rect(size - 2 * wall, size - 2 * wall, corner: corner_r - wall) }
+  room_top = cut(loft: [room_plan, room_low])
+  room = cut(room_low, depth: roof_z)
+
+  // Openings where a plug or the card goes in: front ESC plugs, right Qwiic and microSD, rear receiver, AUX, USB and LEDs. The left side stays closed
+  sketch front_side on xz(-20) { front = rect(26, 6, center: [0, skirt_z + 1.6], corner: 1.5) }
+  front_opening = cut(front_side, depth: 10)
+  sketch rear_side on xz(20) { rear = rect(30, 6.6, center: [2.5, skirt_z + 1.9], corner: 1.5) }
+  rear_opening = cut(rear_side, depth: 10, from: -10)
+  sketch flank_side on yz(20) { flank = rect(27, 6, center: [-2.5, skirt_z + 1.6], corner: 1.5) }
+  flank_opening = cut(flank_side, depth: 10, from: -10)
+  // Static port of the barometer, on the still left side
+  sketch port_side on yz(-20) { port = circle(d: 1.6, center: [-17, 4.2]) }
+  static_port = cut(port_side, depth: 10)
+
+  // Four legs press on the FC grommets; one M3 x 10 nylon screw per leg goes down into the 12 mm standoff
+  sketch leg_plan on xy(2.5) { legs = repeat(circle(d: 7.4), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
+  legs = extrude(leg_plan, roof_z - 2.5 - 0.2)
+  sketch collar_plan on xy(4.4) { collars = repeat(circle(d: head_d + 2.2), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
+  collars = extrude(collar_plan, roof_z - 4.4 - 0.2)
+  bores = hole(legs.start, at: [[c, c], [-c, c], [-c, -c], [c, -c]], d: 3.2)
+  sketch head_plan on xy(roof_z + 0.1) { heads = repeat(circle(d: head_d), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
+  head_seats = cut(head_plan, depth: roof_z - 5.3)
+
+  // Cup for a plug of black open-cell foam over the barometer
+  sketch cup_plan on xy(3.4) { cup = move(circle(d: 7.4) - circle(d: 5.8), by: [-19.25, -9.0]) }
+  foam_cup = extrude(cup_plan, roof_z - roof_t - 3.4 + 0.1)
+
+  // White marks, open in the face colour only: monogram, the echo line of the boards at the four corners, chevrons to the nose
+  sketch mark_plan on xy(roof_z + 0.1) {
+    mark = import("acwing_monogram.svg", width: 30, at: [0, -1])
+    line_out = rect(size - 5, size - 5, corner: 3.2) - rect(size - 6.8, size - 6.8, corner: 2.3) - rect(70, 27) - rect(27, 70)
+    chevrons = stroke([[-3.6, 16.4], [0, 20], [3.6, 16.4]], width: 1.1) + stroke([[-3.6, 13.4], [0, 17], [3.6, 13.4]], width: 1.1)
+  }
+  mark = cut(mark_plan, depth: face_t + 0.1)
+
+  // A thin rod reaches the BOOT button of the FC through here
+  sketch boot_plan on xy(roof_z + 0.1) { boot = move(circle(d: 3), by: [18.9, -9.3]) }
+  boot_hole = cut(boot_plan, depth: roof_t + 0.4)
+
+  color mark.floor "#f2f3f0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(shell.end, at: [0, 9])
+}

@@ -1,0 +1,69 @@
+partdown 2
+part "Lite arm with outrigger" {
+  material "PETG"
+  color "#f2f3f0"
+  made by print(walls: 2, infill: 15)
+
+  param motor_r: length = 85.5 in 72..95 "Motor axis from the frame centre"
+  param beam_w: length = 9 in 7..12 "Beam width"
+  param mid_h: length = 8.5 in 5..12 "Beam depth at the plate edge"
+  param end_h: length = 5 in 4..9 "Beam depth at both ends"
+  param wall: length = 0.84 in 0.8..1.7 "Box wall, two lines"
+  param skin: length = 0.8 in 0.6..1.6 "Top and bottom skin"
+  param leg_len: length = 37 in 25..45 "Outrigger foot below the arm top"
+  param r_in: length = 31.82 "Stack bolt, shared with the ESC and FC"
+  param r_out: length = 47 "Outer arm bolt"
+  param head_d: length = 6.4 in 5.8..6.8 "Pocket for the nylon M3 head, 0.3 wider than the head measured"
+  param lead_w: length = 3.8 in 3.4..4.8 "Lead windows, room for three AWG24 wires"
+  param channel_w: length = 5.6 in 4.4..7.3 "Channel width at the side windows"
+  let m = motor_r
+
+  // Closed box beam, deepest at the plate edge where the bending peaks; printed top face down
+  sketch beam_side on xz { beam = polygon([[26, 0], [m - 2, 0], [m - 2, -3], [77, -3], [75, -end_h], [57, -mid_h], [44, -mid_h], [35, -end_h], [26, -end_h]]) }
+  beam = extrude(beam_side, beam_w, both: true)
+  // Motor pad, F1404
+  sketch pad_plan on xy { pad = circle(d: 17, center: [m, 0]) }
+  pad = extrude(pad_plan, 3, down: true)
+  // Raised seats bring the four motor joints to 4 mm: M2 x 6 screws, 2 mm in the motor
+  sketch seat_plan on xy(-2.8) { seats = repeat(circle(d: 5.6), at: [[m + 4.5, 4.5], [m - 4.5, 4.5], [m - 4.5, -4.5], [m + 4.5, -4.5]]) }
+  seats = extrude(seat_plan, 1.2, down: true)
+  // Tip lug for the indoor guard: an M3 x 10 nylon screw from below into the 8 mm standoff
+  sketch lug_plan on xy { lug = slot(from: [m + 5, 0], to: [100, 0], width: 8.6) }
+  lug = extrude(lug_plan, 6, down: true)
+  // Hollow inside: no infill, the box alone carries bending and torsion
+  sketch void_side on xz { void = polygon([[36.4, -skin], [43, -skin], [43, -mid_h * 0.86 + skin], [36.4, -end_h + skin]]) }
+  void = cut(void_side, depth: beam_w - 2 * wall, both: true)
+  // why: beside the lead windows the webs are four lines thick; with two lines the layers tear at the window corners in a side crash
+  sketch channel_side on xz { channel = polygon([[51, -skin], [67.5, -skin], [67.5, -end_h - (mid_h - end_h) * 0.4167 + skin], [57, -mid_h + skin], [51, -mid_h + skin]]) }
+  channel = cut(channel_side, depth: channel_w, both: true)
+  // Lead tunnel: the three motor wires dip into the beam behind the motor and leave through the side web, at mid height
+  // where bending is lowest. The solid post of the outer bolt closes the way further in
+  sketch inlet_plan on xy(0.1) { inlet = polygon([[58.9, 0], [61, 0.5 * lead_w], [64.6, 0.5 * lead_w], [66.7, 0], [64.6, -0.5 * lead_w], [61, -0.5 * lead_w]], corner: 1.6) }
+  inlet = cut(inlet_plan, depth: 2)
+  sketch outlet_side on xz { outlet = rect(5.6, lead_w - 0.3, center: [55.9, -mid_h / 2], corner: 1.7) }
+  outlet = cut(outlet_side, depth: beam_w + 1, both: true)
+  // Bolt posts inside the box
+  sketch post_plan on xy(-0.2) { posts = rect(9, beam_w - wall, center: [r_out, 0], corner: 1) }
+  posts = extrude(post_plan, mid_h - 0.4, down: true)
+  // Outrigger, rises straight up in the print; it only stops a tip-over, the belly feet take the landing
+  sketch leg_top on xy(-3.5) { o = rect(7.5, 5.6, center: [70.5, 0], corner: 1.6) }
+  sketch leg_tip on xy(-leg_len) { o = rect(4.2, 4, center: [72, 0], corner: 1.2) }
+  leg = loft([leg_top, leg_tip])
+
+  frame top_plane = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Stack screw: M3 nylon, head sunk 2 mm from below. Outer screw: M2 x 12 with its nut in a hex pocket
+  stack_hole = hole(top_plane, at: [r_in, 0], d: 3.2)
+  sketch head_plan on xy(-end_h + 2) { head = circle(d: head_d, center: [r_in, 0]) }
+  head_pocket = cut(head_plan, depth: 4)
+  bolts = hole(top_plane, at: [r_out, 0], d: 2.3)
+  sketch nut_plan on xy(-mid_h + 2) { nut = move(polygon([[2.125, 1.227], [0.000, 2.454], [-2.125, 1.227], [-2.125, -1.227], [-0.000, -2.454], [2.125, -1.227]]), by: [r_out, 0]) }
+  nut_pocket = cut(nut_plan, depth: 4)
+  motor_holes = hole(top_plane, at: [[m + 4.5, 4.5], [m - 4.5, 4.5], [m - 4.5, -4.5], [m + 4.5, -4.5]], d: 2.2)
+  guard_hole = hole(top_plane, at: [100, 0], d: 3.2)
+  shaft_clear = hole(top_plane, at: [m, 0], d: 6)
+
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(beam.top, at: [60, 0])
+  frame guard_seat = place(origin: [100, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [m, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

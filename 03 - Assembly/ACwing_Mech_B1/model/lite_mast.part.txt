@@ -1,0 +1,46 @@
+partdown 2
+part "Lite GPS arch" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 3, infill: 100)
+
+  param h: length = 65 in 62..70 "GPS board underside above the plate"
+  param th: length = 4.6 in 3..5 "Thickness, printed flat"
+  param leg_w: length = 4 in 3..6 "Leg width"
+  param rail_t: length = 2.4 in 2..4 "Top rail"
+  // why: 12.2 leaves 0.7 mm beside the 10 mm wide plug of the FC cable, so that it can be pulled out
+  let y0 = 12.2
+
+  // One flat print: two plain legs that lean in to the width of the GPS board, round shoulders, a slim rail
+  sketch arch_side on xz {
+    leg = path([28.6, 0], line([28.6, 22]), spline([[27.7, 35], [25.2, 47], [20.4, 56.8], [11, h - rail_t]], smooth: both), line([0, h - rail_t]), line([0, h]), line([17, h]), spline([[24.4, 60.5], [28.8, 49.5], [31.7, 35], [28.6 + leg_w, 22]], smooth: both), line([28.6 + leg_w, 0]))
+    foot = rect(12.4, 3, center: [28.6 + 6.2, 1.5], corner: [0.5, 1.4, 0, 0])
+    half = leg + foot
+    outline = half + mirror(half, across: y)
+  }
+  arch = extrude(arch_side, th, from: -y0 - th)
+  // The GPS screws go straight into the arch; bosses are 7.2 mm deep, because a screw between the layers splits a thin one
+  sketch boss_side on xz { bosses = rect(7, 9.4, center: [15.25, h - 4.7], corner: [2.5, 2.5, 0, 0]) + rect(7, 9.4, center: [-15.25, h - 4.7], corner: [2.5, 2.5, 0, 0]) }
+  bosses = extrude(boss_side, 7.2, from: -y0 - 7.2)
+  sketch foot_side on xz { feet = rect(12.4, 3, center: [34.8, 1.5], corner: 0.5) + rect(12.4, 3, center: [-34.8, 1.5], corner: 0.5) }
+  feet = extrude(foot_side, 8.6, from: -y0 - 8.6)
+  // Fore-aft gusset on each leg; the arch is weakest in that direction
+  frame leg_mid = place(origin: [28.6 + leg_w / 2, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch gusset_side on leg_mid { g = polygon([[y0 + 1, 2.5], [y0 + 8.6, 2.5], [y0 + 8.6, 3.4], [y0 + th, 17], [y0 + 1, 17]]) }
+  gusset = extrude(gusset_side, 2.4, both: true)
+  left_gusset = mirror(gusset, across: yz)
+  // Toe reaching in beside the ESC: it widens the stance against a side push
+  sketch toe_side on xz { toes = rect(3.2, 2.4, center: [28.8, 1.2]) + rect(3.2, 2.4, center: [-28.8, 1.2]) }
+  toes = extrude(toe_side, 5, from: -y0 - 5)
+  // Two pairs of ribs on the right leg hold the GPS cable
+  sketch clip_side on xz { clips = rect(0.9, 7, center: [28.3, 36]) + rect(0.9, 7, center: [31.5, 34.5]) + rect(0.9, 6, center: [26.2, 47.5], turn: 13 deg) + rect(0.9, 6, center: [29.8, 47], turn: 13 deg) }
+  clips = extrude(clip_side, 7.8, from: -y0 - 7.8)
+  frame deck = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+  gps_pilots = hole(deck, at: [[15.25, 15.25], [-15.25, 15.25]], d: 2.6, depth: 8)
+  sketch foot_hole_plan on xy(3.2) { holes = repeat(circle(d: 2.3), at: [[36.5, 15.75], [-36.5, 15.75]]) }
+  foot_holes = cut(foot_hole_plan, depth: 4)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame gps_seat = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, y0, 30], z: [0, -1, 0], x: [1, 0, 0])
+}

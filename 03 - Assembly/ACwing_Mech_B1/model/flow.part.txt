@@ -1,0 +1,21 @@
+partdown 2
+part "ACwing Flow rev A" {
+  bought
+  mass 1.5 g
+  color "#1f4f8a"
+  // Outline and holes from the rev A outline; sensor side faces down
+  sketch board_plan on xy { board = rect(21, 25, corner: 1.5) }
+  board = extrude(board_plan, 1, down: true)
+  holes = hole(board.start, at: [[8, 0.4], [-8, 0.4]], d: 2.2)
+  // PMW3901 lens at the rear, VL53L1X near the middle, two Qwiic connectors at the front edge, which points to the front of the drone
+  sketch lens_plan on xy(-1) { lens = rect(6, 6, center: [0, -6.2]) }
+  lens = extrude(lens_plan, 2.28, down: true)
+  sketch tof_plan on xy(-1) { tof = rect(4.9, 2.5, center: [0, 0.8]) }
+  tof = extrude(tof_plan, 1.56, down: true)
+  sketch plug_plan on xy(-1) { plugs = repeat(rect(6, 4.3, center: [0, 0]), at: [[-6.3, 9.8], [6.3, 9.8]]) }
+  plugs = extrude(plug_plan, 3, down: true)
+  // Status LED, on the centre line between the connectors since the 24 December layout
+  sketch led_plan on xy(-1) { led = rect(1.6, 0.8, center: [0, 9.45]) }
+  led = extrude(led_plan, 0.6, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

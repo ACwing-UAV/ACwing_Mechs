@@ -1,0 +1,30 @@
+partdown 2
+part "UWB mount (option)" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 3, infill: 100)
+  // Option for the indoor version: a portal on the two tail holes. USB-C and the AUX plug pass between its posts, the module
+  // stands above them with its antenna upright and free. Takes boards up to 30 x 45 x 8 mm, held by two cable ties through the side notches
+  param th: length = 4 in 3..5 "Thickness, printed flat"
+  param post_w: length = 3.4 in 2..4 "Post width"
+  param half: length = 13.6 in 13..14 "Half width: 4 mm to the blade tips"
+  param shelf_z: length = 30 in 28..34 "Lower edge of the module"
+  param grip: length = 24 in 16..36 "Height of the back frame"
+  sketch portal_side on xz(48) {
+    outer = rect(2 * half, shelf_z + grip, center: [0, (shelf_z + grip) / 2], corner: [1, 1, 2, 2])
+    gate = polygon([[-half + post_w, 3], [-half + post_w, shelf_z - 6], [-half + post_w + 3.4, shelf_z - 2.6], [half - post_w - 3.4, shelf_z - 2.6], [half - post_w, shelf_z - 6], [half - post_w, 3]])
+    window = rect(2 * half - 7, grip - 5.6, center: [0, shelf_z + grip / 2], corner: 2)
+    ties = repeat(rect(2.4, 3, corner: 0.5), at: [[half, shelf_z + 5], [-half, shelf_z + 5], [half, shelf_z + grip - 5], [-half, shelf_z + grip - 5]])
+    portal = outer - gate - window - ties
+  }
+  portal = extrude(portal_side, th, down: true)
+  // Foot with two M2 holes, and a shelf under the board
+  sketch foot_side on xz(48) { foot = rect(20, 3, center: [0, 1.5], corner: 0.6) }
+  foot = extrude(foot_side, 5.6, down: true)
+  sketch shelf_side on xz(48) { shelf = rect(20, 1.8, center: [0, shelf_z - 0.9]) - rect(8, 4, center: [0, shelf_z]) }
+  shelf = extrude(shelf_side, th + 6, down: true)
+  sketch bolt_plan on xy(4) { bolts = repeat(circle(d: 2.3), at: [[5, -45], [-5, -45]]) }
+  bolts = cut(bolt_plan, depth: 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -48, 30], z: [0, -1, 0], x: [1, 0, 0])
+}

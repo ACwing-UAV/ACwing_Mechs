@@ -1,0 +1,11 @@
+partdown 2
+part "GNB 4S 550 mAh LiHV" {
+  bought
+  mass 53 g
+  color "#2c6db3"
+  designation "GNB5504S120AHV, XT30"
+  sketch pack_plan on xy { pack = rect(25, 55, corner: 2) }
+  pack = extrude(pack_plan, 23.5)
+  soft = fillet(edges(pack.end, pack.sides), 2)
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

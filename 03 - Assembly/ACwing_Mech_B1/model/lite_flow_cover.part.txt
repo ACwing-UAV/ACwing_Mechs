@@ -1,0 +1,25 @@
+partdown 2
+part "Lite flow cover" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 2, infill: 100)
+  // Second floor below the flow board: a shallow tray with open sensor windows, held by the board's own two nylon screws
+  param depth: length = 4 in 3.4..5 "Board underside to the tray floor"
+  param t: length = 0.8 in 0.6..1.6 "Tray floor"
+  param plug_w: length = 19.6 in 12..20 "Front opening, wide enough for either Qwiic plug"
+  // why: the lens may sit up to 0.45 mm off its package centre, on a side not yet confirmed, so its window is wider all round
+  param lens_play: length = 0.5 in 0..1 "Extra room round the lens cone"
+  let d = depth + t
+  sketch tray_plan on xy { tray = rect(23.4, 27.4, corner: 2) }
+  tray = extrude(tray_plan, t)
+  sketch rim_plan on xy { rim = rect(23.4, 27.4, corner: 2) - rect(21.7, 25.7, corner: 1.2) - rect(plug_w, 6, center: [0, 13.7]) }
+  rim = extrude(rim_plan, d)
+  sketch post_plan on xy { posts = repeat(circle(d: 4.4), at: [[8, 0.4], [-8, 0.4]]) }
+  posts = extrude(post_plan, d)
+  screws = hole(tray.bottom, at: [[8, -0.4], [-8, -0.4]], d: 2.2)
+  // Flow window, height window and a light hole for the status LED (1.5 mm drawn, about 1.2 mm printed)
+  sketch eye_plan on xy { eyes = circle(d: 7 + 0.77 * d + 2 * lens_play, center: [0, -6.2]) + rect(5.9 + 0.48 * d, 3.5 + 0.48 * d, center: [0, 0.8], corner: 1) + circle(d: 1.5, center: [0, 9.45]) }
+  eyes = cut(eye_plan)
+  frame top = place(origin: [0, 0, d], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(tray.bottom, at: [0, 0])
+}

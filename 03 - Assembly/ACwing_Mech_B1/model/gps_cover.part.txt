@@ -1,0 +1,29 @@
+partdown 2
+part "GPS cover" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  color "#24282d"
+  made by print(walls: 2, infill: 15)
+  // Soft lid over the GPS board: four posts on the board's own screws take a roll-over, the mark is cut through.
+  // Plastic only, 1.7 mm above the antenna; no carbon-filled filament here
+  param rise: length = 10 in 9.4..14 "Roof underside above the board"
+  param t: length = 0.8 in 0.6..1.6 "Roof"
+  param skirt: length = 5 in 0..8 "Corner skirts"
+  let c = 15.25
+  sketch roof_plan on xy(rise) { roof = rect(51, 51, corner: 5.5) }
+  roof = extrude(roof_plan, t)
+  rim = chamfer(edges(roof.end, roof.sides), 0.5)
+  // Posts are trimmed beside the antenna: 0.6 mm stay free
+  sketch post_plan on xy { posts = repeat(circle(d: 8.8), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) - rect(26.2, 26.2) }
+  posts = extrude(post_plan, rise + 0.1)
+  // Corner skirts, the L marks of the boards
+  sketch skirt_plan on xy(rise - skirt) { s = rect(51, 51, corner: 5.5) - rect(49.3, 49.3, corner: 4.65) - rect(60, 27) - rect(27, 60) }
+  skirts = extrude(skirt_plan, skirt + 0.1)
+  sketch bore_plan on xy(-0.1) { bores = repeat(circle(d: 3.2), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
+  through = cut(bore_plan)
+  sketch head_plan on xy(rise + t + 0.1) { heads = repeat(circle(d: 6.2), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
+  heads = cut(head_plan, depth: rise + t - 2.4)
+  sketch mark_plan on xy(rise + t + 0.1) { mark = import("acwing_monogram.svg", width: 27, at: [0, 0]) }
+  mark = cut(mark_plan, depth: t + 0.2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(roof.end, at: [0, 20])
+}

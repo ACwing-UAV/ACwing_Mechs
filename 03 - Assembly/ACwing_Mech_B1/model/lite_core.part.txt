@@ -1,0 +1,154 @@
+partdown 2
+part "Lite core: plate, bay and arm saddles in one" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 4, infill: 40)
+
+  param t: length = 2.4 in 1.6..3 "Plate thickness"
+  param w: length = 0.84 in 0.8..1.7 "Bay wall, two lines"
+  param rib_w: length = 1.68 in 0.8..2 "Gusset and rib thickness, three lines"
+  param post_w: length = 1.7 in 0.8..3 "Strap post thickness"
+  param foot_w: length = 1.7 in 0.8..3 "Belly foot thickness"
+  param rib_h: length = 6.5 in 2..8 "Gusset depth at its outer end"
+  param cross_h: length = 1.5 in 0.5..3 "Ceiling rib depth above the pack"
+  param floor_t: length = 1.2 in 0.8..2 "Floor under the pack"
+  param ground: length = 40 in 36..46 "Ground below the plate top"
+  param can_d: length = 10.4 in 8.4..13 "Capacitor hole, 0.4 wider than the can"
+  let s = 0.70710678
+  let cans = [[23.3, 5.6], [23.3, -6.2]]
+  let iw = 26.5
+  let xo = iw / 2 + w
+  let zp = t + cross_h + 24
+  let zf = zp + floor_t
+  let yr = -27.7
+  let yf = 35
+  let o = 4.5 + 0.2 + rib_w / 2
+
+  // Plate: flat top on the bed, open wherever no load runs
+  sketch plan on xy {
+    centre = rect(52, 55.4, center: [0, -1.97], corner: 5)
+    post_strips = rect(5, 15, center: [15, 27.5], corner: 1) + rect(5, 15, center: [-15, 27.5], corner: 1)
+    lobe = turn(rect(51, 2 * o + 3, center: [25.5, 0], corner: 2), 45 deg)
+    lobes = spin(lobe, count: 4)
+    // Feet of the arches stand 15.75 off the centre line, in line with the GPS holes
+    tabs = repeat(rect(18.5, 9.5, corner: 2), at: [[32.25, 15.75], [-32.25, 15.75], [-32.25, -15.75], [32.25, -15.75]])
+    mid_window = rect(23, 25, corner: 4)
+    end_windows = rect(20, 7, center: [0, 16.2 + 1.2], corner: 2) + rect(20, 7, center: [0, -17.4], corner: 2)
+    side_window = polygon([[16, -7], [19.5, -10.6], [27, -10.6], [27, 10.6], [19.5, 10.6], [16, 7]], corner: 1.5)
+    // Right side: two capacitors stand upright beside the ESC pads; the outer strip carries the battery plug.
+    // The battery leads leave the board straight to the right and go down behind the front web
+    can_rings = repeat(circle(d: can_d + 2.8), at: cans)
+    strip = rect(10, 38, center: [39, 0], corner: 2) + rect(6, 3.4, center: [31.7, 5.6])
+    // Tail: seat of the ELRS receiver outdoors; its two rear holes take the optional UWB mount indoors
+    tail = rect(16, 20.4, center: [0, -37.85], corner: 2.5) - rect(9, 8.5, center: [0, -38], corner: 1.5) - repeat(rect(2, 3.2, corner: 0.6), at: [[8, -38], [-8, -38]])
+    outline = centre + post_strips + lobes + tabs - mid_window - end_windows - side_window - mirror(side_window, across: y) + can_rings + strip + tail - repeat(circle(d: can_d), at: cans)
+  }
+  plate = extrude(plan, t, down: true)
+
+  // Collars guide the capacitors
+  sketch collar_plan on xy(-t + 0.2) { collars = repeat(circle(d: can_d + 2.52) - circle(d: can_d), at: cans) }
+  collars = extrude(collar_plan, 5, down: true)
+
+  // Bay walls hang from the plate and act as its shear webs
+  sketch wall_plan on xy(-t + 0.2) {
+    sides = rect(w, yf - yr, center: [iw / 2 + w / 2, (yf + yr) / 2]) + rect(w, yf - yr, center: [-iw / 2 - w / 2, (yf + yr) / 2])
+    rear = rect(iw + 2 * w, w, center: [0, yr - w / 2 + 0.01])
+  }
+  walls = extrude(wall_plan, zf - t + 0.2, down: true)
+  // Front posts, three lines thick, hold the strap
+  sketch post_plan on xy(-t + 0.2) { posts = rect(post_w, 8, center: [iw / 2 + post_w / 2, yf - 4]) + rect(post_w, 8, center: [-iw / 2 - post_w / 2, yf - 4]) }
+  posts = extrude(post_plan, zf - t + 0.2, down: true)
+  // Floor under the pack closes the box; it bridges 26.5 mm between the walls
+  sketch floor_plan on xy(-zp) { floor = rect(iw + 1, 29 - yr + w - 0.4, center: [0, (29 + yr - w + 0.4) / 2]) }
+  floor = extrude(floor_plan, floor_t, down: true)
+
+  // Lines beside the arm roots; ya and yb are where they meet the bay walls
+  let ra = (iw / 2 + w / 2) / s - o
+  let rb = (iw / 2 + w / 2) / s + o
+  let ya = (ra - o) * s
+  let yb = (rb + o) * s
+  // Ceiling ribs tie left and right saddles together above the pack
+  sketch cross_plan on xy(-t + 0.2) { cross = repeat(rect(iw + 0.6, rib_w), at: [[0, yb], [0, -yb], [0, ya], [0, -ya]]) - rect(23, 5) - rect(3.4, 3, center: [0, yb]) }
+  cross_ribs = extrude(cross_plan, cross_h + 0.2, down: true)
+
+  // Upper slots in the front posts take the strap
+  sketch strap_side on yz { slots = rect(2.4, 11, center: [29.6, -12.2]) }
+  strap_slots = cut(strap_side)
+  // Gussets: wing roots beside each arm. Plate in tension, floor bands in compression, 25 mm apart, carry the arm bending across the bay
+  let edge = formula(q, is: path([q, -t + 0.2], line([49, -t + 0.2]), line([49, -t - rib_h]), spline([[q + 0.5 * (49 - q), -0.5 * (t + rib_h + zf) + 0.4], [q, -zf + 0.1]])))
+  frame plane_a = place(origin: [o * s, -o * s, 0], z: [s, -s, 0], x: [s, s, 0])
+  frame plane_b = place(origin: [-o * s, o * s, 0], z: [s, -s, 0], x: [s, s, 0])
+  sketch gusset_a_side on plane_a { g = edge(ra) }
+  sketch gusset_b_side on plane_b { g = edge(rb) }
+  gusset_a = extrude(gusset_a_side, rib_w, both: true)
+  gusset_b = extrude(gusset_b_side, rib_w, both: true)
+  // Doublers where the arm root presses on the plate and where the gusset toe meets the wall
+  sketch cap_plan on xy(-t + 0.2) {
+    caps = turn(rect(22, 2.5, center: [39.5, o + 0.62]) + rect(22, 2.5, center: [39.5, -o - 0.62]), 45 deg)
+  }
+  caps = extrude(cap_plan, 3.2, down: true, draft: 12 deg)
+  sketch toe_plan on xz(-yf) { toe = polygon([[xo - 0.2, -zf], [xo + 1.3, -zf], [xo + 1.3, -zf + 5], [xo - 0.2, -zf + 9]]) }
+  toe = extrude(toe_plan, yf + 28)
+  gussets_left = mirror(gusset_a + gusset_b + caps, across: yz)
+  toe_left = mirror(toe, across: yz)
+  gussets_rear = mirror(gusset_a + gusset_b + caps + gussets_left, across: xz)
+  // Lower slots take the snap bar that blocks the pack even if the strap lets go
+  sketch bar_side on yz { bar_slots = rect(4.4, 5.4, center: [30.4, -22.6]) }
+  bar_slots = cut(bar_side)
+
+  // The mark stands 0.6 proud on the rear wall in place of a glued badge
+  sketch mark_plan on xz(-yr + w - 0.2) { mark = import("acwing_monogram.svg", width: 19, at: [0, -15]) }
+  mark = extrude(mark_plan, 0.8)
+  // Two ribs keep the rear wall from buckling over the feet
+  sketch quill_plan on xz(-yr + w - 0.2) { q = rect(1.7, zf - t, center: [-11.4, -(zf + t) / 2]) + rect(1.7, zf - t, center: [11.4, -(zf + t) / 2]) }
+  quills = extrude(quill_plan, 1.4)
+  // The floor is a row of bands, each bridging straight from wall to wall
+  sketch floor_slots on xy(-zp + 0.5) { q = repeat(rect(iw - 2.5, 3.8, corner: 1.6), at: [[0, -25.2], [0, -16.6], [0, -11.2]]) }
+  floor_openings = cut(floor_slots, depth: floor_t + 1)
+
+  // Bevels under the pack's rounded edges stiffen the corner between floor and walls
+  sketch bevel_side on xz(-28) { b = polygon([[iw / 2 + 0.3, -zp - 0.3], [iw / 2 + 0.3, -zp + 0.75], [iw / 2, -zp + 0.75], [iw / 2 - 0.75, -zp], [iw / 2 - 0.75, -zp - 0.3]]) }
+  bevel = extrude(bevel_side, 28 - yr)
+  bevel_left = mirror(bevel, across: yz)
+
+  // Belly feet: angle sections under the four corners, straight below the walls
+  let fh = ground - zf
+  sketch foot_plan on xy(-zf + 0.3) {
+    foot = rect(foot_w, 10, center: [iw / 2 + w - foot_w / 2, yr - w + 5]) + rect(8, foot_w, center: [iw / 2 + w - 4, yr - w + foot_w / 2])
+    ffoot = rect(foot_w, 14, center: [iw / 2 + w - foot_w / 2, 27]) + rect(8, foot_w, center: [iw / 2 + w - 4, 28.4])
+    pair = foot + ffoot
+    feet = pair + mirror(pair, across: y)
+  }
+  feet = extrude(foot_plan, fh + 0.3, down: true)
+
+  // Flow board under the floor, two M2 nylon screws from below
+  sketch boss_plan on xy(-zf + 0.2) { bosses = repeat(circle(d: 4.6), at: [[8, 6.6], [-8, 6.6]]) }
+  bosses = extrude(boss_plan, 2.2, down: true)
+  flow_pilots = hole(bosses.end, at: [[8, -6.6], [-8, -6.6]], d: 1.7, depth: 2.6)
+
+  // One bolt per arm is the stack bolt, the other sits further out
+  // Nylon M3 in the stack, 9 mm from the FC compass; stainless M2 for arms and arch feet
+  stack_holes = hole(plate.top, at: [[22.5, 22.5], [-22.5, 22.5], [-22.5, -22.5], [22.5, -22.5]], d: 3.2)
+  bolts = hole(plate.top, at: [[47 * s, 47 * s], [-47 * s, 47 * s], [-47 * s, -47 * s], [47 * s, -47 * s]], d: 2.3)
+  uwb_holes = hole(plate.top, at: [[5, -45], [-5, -45]], d: 2.3)
+  mast_holes = hole(plate.top, at: [[36.5, 15.75], [-36.5, 15.75], [-36.5, -15.75], [36.5, -15.75]], d: 2.3)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+  frame arm_seats = spin(place(origin: [0, 0, -t], z: [0, 0, -1], x: [s, s, 0]), count: 4, about: z)
+  frame stack_seats = spin(place(origin: [22.5, 22.5, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame tip_seats = spin(place(origin: [22.5, 22.5, 66], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame stack_base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [39, 0, -t], z: [0, 0, -1], x: [1, 0, 0])
+  frame receiver_seat = place(origin: [0, -38, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame xt30_seat = place(origin: [40.9, -1.52, -t], z: [0, 0, -1], x: [0.76604444, 0.64278761, 0])
+  frame uwb_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // ESC underside 5.0 above the plate; 12 mm standoffs and the 1.5 mm grommet flange carry the FC
+  frame esc_seat = place(origin: [0, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame fc_seat = place(origin: [0, 0, 20.1], z: [0, 0, 1], x: [1, 0, 0])
+  frame spacer_seats = spin(place(origin: [15.25, 15.25, 6.6], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame can_seats = place(origin: [23.3, -6.2, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame can_seat_b = place(origin: [23.3, 5.6, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame pack_seat = place(origin: [0, 0, -zp], z: [0, 0, 1], x: [1, 0, 0])
+  frame flow_seat = place(origin: [0, 6.2, -zf - 2], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Guard post" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 4, infill: 100)
+  // Sleeve round the 8 mm nylon standoff between arm tip and guard. Its cheeks grip the arm, so that a knock on the
+  // rim does not hang on one nylon screw. Prints with the guard side on the bed
+  param height: length = 8 in 6..12 "Arm top to guard"
+  param hex_af: length = 5.8 in 5.5..6.2 "Standoff pocket, 0.3 wider than the standoff measured"
+  param lug_w: length = 8.9 in 8.7..9.2 "Gap between the cheeks; the arm is 8.6 wide"
+  let k = hex_af / 1.7320508
+  sketch body_plan on xy { body = rect(9.6, lug_w + 3.4, center: [-0.4, 0], corner: 2) }
+  body = extrude(body_plan, height)
+  sketch cheek_plan on xy { cheeks = rect(9.6, lug_w + 3.4, center: [-0.4, 0], corner: 2) - rect(20, lug_w) }
+  cheeks = extrude(cheek_plan, 4, down: true)
+  sketch hex_plan on xy(height + 0.1) { hex = polygon([[0.866 * k, 0.5 * k], [0, k], [-0.866 * k, 0.5 * k], [-0.866 * k, -0.5 * k], [0, -k], [0.866 * k, -0.5 * k]]) }
+  hex = cut(hex_plan)
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.end, at: [-4, 5])
+}

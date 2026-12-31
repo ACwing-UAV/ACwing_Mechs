@@ -39,3 +39,6 @@
 *.json      text eol=lf
 *.csv       text eol=lf
 *.md        text eol=lf
+
+# Small web pictures: plain Git, binary
+*.webp      binary
