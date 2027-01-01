@@ -1,5 +1,9 @@
 # Mech A1 – STEP
 
+> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../../01%20-%20Mech_B1_Docs/README.md).
+> The boards called FC rev A, ESC 1S rev A and GPS rev A on this page are the old ones, in `90 - Archive` of ACwing_HW.
+> Mech A1 does **not** fit the rev A boards of today.
+
 All files in frame coordinates (z = 0 propeller plane, +Y forward, +X right), mm. Updated 2026-11-15 (1.0 mm boards,
 frame A1 **rev M**: modular frame, stack 4.5 mm higher, battery + flow trays).
 

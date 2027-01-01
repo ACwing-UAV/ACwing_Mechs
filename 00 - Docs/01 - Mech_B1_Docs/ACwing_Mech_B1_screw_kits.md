@@ -1,6 +1,6 @@
 # Mech B1 rev A: all screws from two kits
 
-State 2026-12-31, for the rev A boards. The plan for the older frame (ESC adapter, 10 mm standoffs) is in the Git history.
+State 2026-12-31, for Mech B1 rev A with the rev A boards.
 Nothing has been printed or tested.
 
 ## 1. What to buy

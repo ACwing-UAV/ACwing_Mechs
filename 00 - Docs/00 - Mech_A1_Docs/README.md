@@ -1,5 +1,9 @@
 # ACwing Mech A1 – print and build pack
 
+> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../01%20-%20Mech_B1_Docs/README.md).
+> The boards called FC rev A, ESC 1S rev A and GPS rev A on this page are the old ones, in `90 - Archive` of ACwing_HW.
+> Mech A1 does **not** fit the rev A boards of today.
+
 **Project:** ACwing · **Author:** Andrea Cirillo · **Overview:** [repository README](../../README.md)
 
 ![ACwing Mech A1 with tray T400](Renders/ACwing_Mech_A1_T400_drone_raytrace.png)

@@ -1,5 +1,9 @@
 # ACwing frame A1 – core + interchangeable battery trays (Mech A1)
 
+> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../01%20-%20Mech_B1_Docs/README.md).
+> The boards called FC rev A, ESC 1S rev A and GPS rev A on this page are the old ones, in `90 - Archive` of ACwing_HW.
+> Mech A1 does **not** fit the rev A boards of today.
+
 > **Revisions.** A1 is the first released mechanics of the 1S mini drone. Earlier frames were **preliminary drafts**:
 > internal design iterations, never released. The boards named here are the rev A release (FC rev A, ESC 1S rev A,
 > GPS rev A, Flow rev A).
