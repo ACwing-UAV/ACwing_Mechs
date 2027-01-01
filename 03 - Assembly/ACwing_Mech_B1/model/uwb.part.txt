@@ -4,7 +4,7 @@ part "ACwing UWB board (proposal, option)" {
   // rough: this board does not exist yet. Envelope proposed to the electronics: outline and holes of the FC, UWB module of 27 x 19.1 x 3.2 mm
   // with its antenna at the front edge, connector for the AUX port below the rear edge
   mass 7 g
-  color "#5650c4"
+  color "#16171a"
   sketch board_plan on xy { board = rect(46, 46, corner: 3.5) }
   board = extrude(board_plan, 1.0)
   holes = hole(board.end, at: [[15.25, 15.25], [-15.25, 15.25], [-15.25, -15.25], [15.25, -15.25]], d: 3.2)

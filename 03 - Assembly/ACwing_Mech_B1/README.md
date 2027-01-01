@@ -6,7 +6,10 @@
 | `render/` | scripts of the photorealistic pictures (Blender as a Python module) |
 
 `main.asm.txt` shows everything side by side. `outdoor.asm.txt`, `indoor.asm.txt` (guard B), `indoor_c.asm.txt` (guard C) and `indoor_uwb.asm.txt` are the drones.
-The boards are boxes of the real part sizes, taken from the STEP files of ACwing_HW at commit `d9e2c88`.
+The boards are boxes of the real part sizes, taken from the STEP files of ACwing_HW. FC, GPS and Flow: commit `8a38cac`.
+
+**ESC: commit `d9e2c88`.** The STEP file of the ESC at `8a38cac` lacks 53 bodies (all 24 MOSFETs, both shunts, the plug J1, the inductors and others), although the
+parts are still on the board: `placement.json` has the same 209 entries, moved by 0.04 mm at most. Outline, holes and heights are unchanged.
 
 ## Pictures
 

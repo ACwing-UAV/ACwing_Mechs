@@ -1,6 +1,6 @@
 """Photorealistic pictures of the frame. usage: shot.py <json> <view name> <width> <samples> <out.png>"""
 import base64, json, math, re, sys
-sys.path[:0] = ['/home/claude/rnd', '/home/claude/acwing_hw/99 - Tools/render']
+sys.path[:0] = ['/home/claude/rnd', '/home/claude/hwnew/99 - Tools/render']
 import bpy, bmesh, numpy as np
 from mathutils import Matrix, Vector
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -59,7 +59,7 @@ def look(b, face, kind_z):
     if f == 'power_plug.part': return S and (simple('gold', S.GOLD, metal=1, rough=.26) if 'pins' in name else simple('xt', (.80, .50, .03), rough=.4))
     if f == 'cable_pack.part' and 'plug' in name: return simple('xt', (.80, .50, .03), rough=.4)
     if f == 'uwb.part':      # proposal: the real board is not designed yet
-        return ALU if 'shield' in name else CREAM if {'antenna', 'plug'} & set(name) else simple('uwbmod', (.012, .012, .014), rough=.4) if 'module' in name else simple('uwbpcb', (.004, .03, .17), rough=.28, coat=.5)
+        return ALU if 'shield' in name else CREAM if {'antenna', 'plug'} & set(name) else simple('uwbmod', (.012, .012, .014), rough=.4) if 'module' in name else simple('uwbpcb', (.006, .006, .007), rough=.28, coat=.5)
     if f == 'receiver.part': return simple('rx', (.012, .012, .014), rough=.35)
     if f.startswith('cable') or f == 'motor_leads.part':
         if 'xh' in name: return CREAM

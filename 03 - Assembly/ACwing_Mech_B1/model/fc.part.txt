@@ -2,7 +2,7 @@ partdown 2
 part "ACwing FC rev A" {
   bought
   mass 11 g
-  color "#5650c4"
+  color "#16171a"
   // Every larger component is a box of its real size from ACwing_FC.step (31 December 2026). Mass is an estimate of the electronics handover
   sketch board_plan on xy { board = rect(46, 46, corner: 3.5) }
   board = extrude(board_plan, 1.0)
@@ -41,40 +41,40 @@ part "ACwing FC rev A" {
   chip_b15 = extrude(chip_b15_plan, 2.3, down: true)
   sketch chip_b16_plan on xy(0.05) { s = rect(4, 4, center: [4.2, 11.3]) }
   chip_b16 = extrude(chip_b16_plan, 3.05, down: true)
-  color chip_t0.end "#26282c"
-  color chip_t0.sides "#26282c"
-  color chip_t1.end "#26282c"
-  color chip_t1.sides "#26282c"
-  color chip_t2.end "#26282c"
-  color chip_t2.sides "#26282c"
+  color chip_t0.end "#3c4046"
+  color chip_t0.sides "#3c4046"
+  color chip_t1.end "#3c4046"
+  color chip_t1.sides "#3c4046"
+  color chip_t2.end "#3c4046"
+  color chip_t2.sides "#3c4046"
   color plug_t3.end "#f0efe8"
   color plug_t3.sides "#f0efe8"
-  color chip_t4.end "#26282c"
-  color chip_t4.sides "#26282c"
+  color chip_t4.end "#3c4046"
+  color chip_t4.sides "#3c4046"
   color plug_t5.end "#f0efe8"
   color plug_t5.sides "#f0efe8"
   color metal_t6.end "#b9bec4"
   color metal_t6.sides "#b9bec4"
-  color chip_t7.end "#26282c"
-  color chip_t7.sides "#26282c"
+  color chip_t7.end "#3c4046"
+  color chip_t7.sides "#3c4046"
   color plug_b8.end "#f0efe8"
   color plug_b8.sides "#f0efe8"
-  color chip_b9.end "#26282c"
-  color chip_b9.sides "#26282c"
-  color chip_b10.end "#26282c"
-  color chip_b10.sides "#26282c"
-  color chip_b11.end "#26282c"
-  color chip_b11.sides "#26282c"
-  color chip_b12.end "#26282c"
-  color chip_b12.sides "#26282c"
-  color chip_b13.end "#26282c"
-  color chip_b13.sides "#26282c"
+  color chip_b9.end "#3c4046"
+  color chip_b9.sides "#3c4046"
+  color chip_b10.end "#3c4046"
+  color chip_b10.sides "#3c4046"
+  color chip_b11.end "#3c4046"
+  color chip_b11.sides "#3c4046"
+  color chip_b12.end "#3c4046"
+  color chip_b12.sides "#3c4046"
+  color chip_b13.end "#3c4046"
+  color chip_b13.sides "#3c4046"
   color metal_b14.end "#b9bec4"
   color metal_b14.sides "#b9bec4"
-  color chip_b15.end "#26282c"
-  color chip_b15.sides "#26282c"
-  color chip_b16.end "#26282c"
-  color chip_b16.sides "#26282c"
+  color chip_b15.end "#3c4046"
+  color chip_b15.sides "#3c4046"
+  color chip_b16.end "#3c4046"
+  color chip_b16.sides "#3c4046"
   frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame top = place(origin: [0, 0, 1.0], z: [0, 0, 1], x: [1, 0, 0])
 }

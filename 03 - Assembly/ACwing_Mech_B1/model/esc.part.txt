@@ -2,7 +2,7 @@ partdown 2
 part "ACwing ESC rev A" {
   bought
   mass 15.4 g
-  color "#5650c4"
+  color "#16171a"
   // Every component is a box of its real size from ACwing_ESC.step (1 January 2027). Motor pads at the front and rear edge; right edge: FC plug in front, BAT- behind it on the top, BAT+ and the two shunts on the lower face
   sketch board_plan on xy { board = rect(46, 44, corner: 3.5) }
   board = extrude(board_plan, 1.6)
@@ -32,24 +32,24 @@ part "ACwing ESC rev A" {
   sketch plus_plan on xy(0.05) { pad = rect(3.1, 7, center: [20.45, 0]) }
   plus_pad = extrude(plus_plan, 0.12, down: true)
   color plus_pad.end "#d8a92c"
-  color chip_t0.end "#26282c"
-  color chip_t0.sides "#26282c"
-  color chip_t1.end "#26282c"
-  color chip_t1.sides "#26282c"
-  color chip_t2.end "#26282c"
-  color chip_t2.sides "#26282c"
+  color chip_t0.end "#3c4046"
+  color chip_t0.sides "#3c4046"
+  color chip_t1.end "#3c4046"
+  color chip_t1.sides "#3c4046"
+  color chip_t2.end "#3c4046"
+  color chip_t2.sides "#3c4046"
   color plug_t3.end "#f0efe8"
   color plug_t3.sides "#f0efe8"
-  color chip_b4.end "#26282c"
-  color chip_b4.sides "#26282c"
-  color chip_b5.end "#26282c"
-  color chip_b5.sides "#26282c"
+  color chip_b4.end "#3c4046"
+  color chip_b4.sides "#3c4046"
+  color chip_b5.end "#3c4046"
+  color chip_b5.sides "#3c4046"
   color metal_b6.end "#b9bec4"
   color metal_b6.sides "#b9bec4"
-  color chip_b7.end "#26282c"
-  color chip_b7.sides "#26282c"
-  color chip_b8.end "#26282c"
-  color chip_b8.sides "#26282c"
+  color chip_b7.end "#3c4046"
+  color chip_b7.sides "#3c4046"
+  color chip_b8.end "#3c4046"
+  color chip_b8.sides "#3c4046"
   frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame top = place(origin: [0, 0, 1.6], z: [0, 0, 1], x: [1, 0, 0])
 }

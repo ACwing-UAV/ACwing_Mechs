@@ -2,7 +2,7 @@ partdown 2
 part "ACwing Flow rev A" {
   bought
   mass 1.5 g
-  color "#1f4f8a"
+  color "#16171a"
   // Outline and holes from the rev A outline; sensor side faces down
   sketch board_plan on xy { board = rect(21, 25, corner: 1.5) }
   board = extrude(board_plan, 1, down: true)
