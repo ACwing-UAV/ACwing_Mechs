@@ -2,7 +2,7 @@ partdown 2
 part "ACwing GPS rev A" {
   bought
   mass 25 g
-  color "#5650c4"
+  color "#16171a"
   // Components from ACwing_GPS.step (31 December 2026), antenna 25 x 25 x 8.3 mm with glue. Compass below at the front edge
   sketch board_plan on xy { board = rect(50, 50, corner: 3.5) }
   board = extrude(board_plan, 1.0)
@@ -21,12 +21,12 @@ part "ACwing GPS rev A" {
   patch = extrude(patch_plan, 8.3)
   color patch.end "#e9e4d6"
   color patch.sides "#d9b27a"
-  color chip_t0.end "#26282c"
-  color chip_t0.sides "#26282c"
-  color chip_b1.end "#26282c"
-  color chip_b1.sides "#26282c"
-  color chip_b2.end "#26282c"
-  color chip_b2.sides "#26282c"
+  color chip_t0.end "#3c4046"
+  color chip_t0.sides "#3c4046"
+  color chip_b1.end "#3c4046"
+  color chip_b1.sides "#3c4046"
+  color chip_b2.end "#3c4046"
+  color chip_b2.sides "#3c4046"
   color plug_b3.end "#f0efe8"
   color plug_b3.sides "#f0efe8"
   color metal_b4.end "#b9bec4"

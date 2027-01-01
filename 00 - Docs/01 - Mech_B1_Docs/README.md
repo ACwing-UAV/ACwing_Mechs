@@ -24,6 +24,15 @@ GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
 | `Renders/` | pictures of this page |
 | [`03 - Assembly/ACwing_Mech_B1`](../../03%20-%20Assembly/ACwing_Mech_B1/README.md) | source of the model and of the pictures |
 
+## The boards
+
+All four boards have black solder mask, white legend and the finish OSP (ACwing_HW `8a38cac`, 2027-01-01). Sizes, holes, heights and masses are the same as before.
+
+- OSP is bare copper under a thin protective film: it oxidises. Leave the boards in their bag until you solder, and solder soon after the first heat, with flux.
+- Battery and motor pads of the ESC come tinned from the factory, if the paste is printed as the order notes say. Check it when the boards arrive.
+- The bare copper rim at the corners is ground and turns brown with time: that is only the look. No metal part of the frame or the harness may touch it.
+- No metal washers at the board holes: the white arcs round them are only print on a thin mask over copper.
+
 ## Build order
 
 1. Buy the two kits, the battery and the XT30. **Measure** nylon heads (model: 6.0 mm or less), nuts and standoffs (5.5 mm), the XT30 body and
@@ -131,6 +140,6 @@ Goal 1.5 for a typical print and a short load.
 3. Propeller on the F1404: hub and screw pattern are not confirmed.
 4. UWB board: to be designed by the electronics.
 
-**About the pictures:** path-traced with Blender from the 3D model. Copper and legend of the boards come from the Gerber files that are ordered, the
-components from their STEP models. Motors, propeller blades and screws are drawn by hand after the real type; the UWB board is a placeholder; the battery strap, solder and
+**About the pictures:** path-traced with Blender from the 3D model. Mask, copper and legend of the boards come from the Gerber files that are ordered (ACwing_HW `8a38cac`),
+the components from their STEP models. Motors, propeller blades and screws are drawn by hand after the real type; the UWB board is a placeholder; the battery strap, solder and
 the filament lines at true size are missing. Do not measure on them.
