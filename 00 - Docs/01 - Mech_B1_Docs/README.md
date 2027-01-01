@@ -19,7 +19,7 @@ GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
 |---|---|
 | [`ACwing_Mech_B1_BoM.csv`](ACwing_Mech_B1_BoM.csv) | parts list with quantities outdoor, indoor and for the UWB option, masses, print settings |
 | [`ACwing_Mech_B1_screw_kits.md`](ACwing_Mech_B1_screw_kits.md) | every screw from two kits, with the check of the lengths |
-| `STEP/Parts/` | the 15 printed parts. Bambu Studio opens STEP files directly: turn each part as the parts list says |
+| `STEP/Parts/` | the 15 printed parts, one of them only for the UWB option. Bambu Studio opens STEP files directly: turn each part as the parts list says |
 | `STEP/` | the complete drone, outdoor and indoor with guard B. Boards, motors and propellers are simple envelopes |
 | `Renders/` | pictures of this page |
 | [`03 - Assembly/ACwing_Mech_B1`](../../03%20-%20Assembly/ACwing_Mech_B1/README.md) | source of the model and of the pictures |
@@ -63,16 +63,27 @@ the comb of the stack foot. The comb takes the pull, not the solder. They stay a
 
 ![From below](Renders/ACwing_Mech_B1_below.webp)
 
-## Option: UWB module
+## Option: UWB board in the stack
 
-![UWB option](Renders/ACwing_Mech_B1_option_UWB.webp)
+![Stack with the UWB level](Renders/ACwing_Mech_B1_option_UWB_stack.webp)
 
-**The drone is complete without it.** The core only has two 2.3 mm holes at the tail. For UWB, add four items of the group "Option UWB" of the
-parts list: a flat printed mount (3.3 g), two M2 x 8 with nuts, two cable ties, a cable of about 35 mm to the AUX port of the FC.
+**The drone is complete without it.** For UWB the stack gets one more level between FC and cover, with the outline and the holes of the other
+boards. Nothing on the frame changes.
 
-- Room for a board up to 30 x 45 x 8 mm and 6 g, antenna upright above the frame. The module is **not chosen**; the board on the picture is a placeholder.
-- USB-C and AUX plug stay reachable between the posts. The mount stands where the ELRS receiver sits outdoors: the option is for the **indoor** version.
-- It adds about 11 g: see the masses below.
+![Indoor with UWB](Renders/ACwing_Mech_B1_option_UWB.webp)
+
+1. Take off the cover. Its four screws come out of the 12 mm standoffs.
+2. Foam plug into the barometer tube, tube onto the barometer of the FC, at the left edge behind the Bluetooth module.
+3. Four male-female standoffs through the upper grommets and the FC into the lower standoffs.
+4. UWB board on top, antenna to the front. Cable from AUX (J6) straight up to the same connector of the UWB board.
+5. The same cover and the same four screws on the UWB board.
+
+- **The UWB board does not exist yet.** The one on the picture is a proposal to the electronics: [envelope as STEP](STEP/ACwing_Mech_B1_option_UWB_board_envelope.step).
+- The drone is 13 mm taller and about 9 g heavier. The FC stays free on its grommets: the studs pass through them, the new level does not rest on the FC.
+- The studs hold with only 2 mm of thread: enough for this light level by hand calculation. Measure the studs of the kit (at least 5.5 mm) and check them together with the other nylon screws.
+- The antenna lies flat, about 13 mm above the FC. Give the anchors the same orientation, and test the range while the drone turns by 360 degrees.
+- The cover no longer closes the FC, so the barometer tube **must** be there with this level. Compare the barometer with the propellers at rest and in hover.
+- BOOT button and USB-C of the FC stay reachable from the side.
 
 ## Mass (estimate, one capacitor)
 
@@ -81,7 +92,7 @@ parts list: a flat printed mount (3.3 g), two M2 x 8 with nuts, two cable ties, 
 | Outdoor | 245 g |
 | Indoor, guard B | 247 g |
 | Indoor, guard C | 250 g |
-| Indoor, guard B, with the UWB option | **258 g** |
+| Indoor, guard B, with the UWB option | **256 g** |
 
 The spread is about 8 g. **250 g is not secured in any version and is exceeded with UWB.** Weigh the parts and correct the parts list.
 
@@ -92,10 +103,9 @@ Goal 1.5 for a typical print and a short load.
 | Case | Factor |
 |---|---|
 | Arm: 20 N sideways at the motor / at the tip / 20 N up / 25 N on the leg | 1.54 / 1.85 / 1.66 / 2.5 (rough) |
-| Core: flat landing / landing on one corner / 40 N on the plug / strap | 1.95 / 1.58 / 2.40 / 2.46 |
+| Core: flat landing / landing on one corner / 40 N on the plug / strap | 1.94 / 1.61 / 2.53 / 2.45 |
 | Plug clamp 40 N / stack foot / snap bar | 2.37 / 2.38 / 1.80 |
 | GPS arches, 15 N sideways / fore-aft | 6.5 / 2.0 |
-| UWB mount, 5 N at the top | 1.6 (rough) |
 | Guard B, 20 N: side / corner / **weakest place** | 1.93 / 1.85 / **1.42** |
 | Guard C, 20 N: outermost point / corner / **weakest place** | 1.60 / 1.55 / **1.41** |
 
@@ -110,8 +120,8 @@ Goal 1.5 for a typical print and a short load.
 1. Measure: battery lead, XT30, capacitor, nylon heads and nuts, gap beside the FC-ESC plug (0.7 mm on the model).
 2. Pull test of one arm, 30 N test of the plug clamp, tap test of the FC grommets (at most 0.8 N/mm per corner).
 3. Propeller on the F1404: hub and screw pattern are not confirmed.
-4. UWB module: to be chosen.
+4. UWB board: to be designed by the electronics.
 
 **About the pictures:** path-traced with Blender from the 3D model. Copper and legend of the boards come from the Gerber files that are ordered, the
-components from their STEP models. Motors, propeller blades and screws are drawn by hand after the real type; the battery strap, solder and
+components from their STEP models. Motors, propeller blades and screws are drawn by hand after the real type; the UWB board is a placeholder; the battery strap, solder and
 the filament lines at true size are missing. Do not measure on them.

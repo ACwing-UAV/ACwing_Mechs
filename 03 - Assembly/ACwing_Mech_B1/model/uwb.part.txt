@@ -1,0 +1,28 @@
+partdown 2
+part "ACwing UWB board (proposal, option)" {
+  bought
+  // rough: this board does not exist yet. Envelope proposed to the electronics: outline and holes of the FC, UWB module of 27 x 19.1 x 3.2 mm
+  // with its antenna at the front edge, connector for the AUX port below the rear edge
+  mass 7 g
+  color "#5650c4"
+  sketch board_plan on xy { board = rect(46, 46, corner: 3.5) }
+  board = extrude(board_plan, 1.0)
+  holes = hole(board.end, at: [[15.25, 15.25], [-15.25, 15.25], [-15.25, -15.25], [15.25, -15.25]], d: 3.2)
+  sketch module_plan on xy(0.95) { module = rect(19.1, 27, center: [0, 9.5]) }
+  module = extrude(module_plan, 0.85)
+  sketch shield_plan on xy(1.75) { shield = rect(17, 18, center: [0, 5.4], corner: 0.5) }
+  shield = extrude(shield_plan, 2.45)
+  sketch antenna_plan on xy(1.75) { antenna = rect(7, 2.2, center: [0, 20.6]) }
+  antenna = extrude(antenna_plan, 1.0)
+  sketch plug_plan on xy(0.05) { plug = rect(8.25, 4.95, center: [-5.35, -19.95]) }
+  plug = extrude(plug_plan, 4.38, down: true)
+  color module.end "#26282c"
+  color module.sides "#26282c"
+  color shield.end "#b9bec4"
+  color shield.sides "#b9bec4"
+  color antenna.end "#f0efe8"
+  color antenna.sides "#f0efe8"
+  color plug.end "#f0efe8"
+  color plug.sides "#f0efe8"
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

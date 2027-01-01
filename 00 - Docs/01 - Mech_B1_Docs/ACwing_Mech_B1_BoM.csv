@@ -1,5 +1,5 @@
 Item,Group,Part,Specification,Material / standard,File / source,Unit mass (g),Mass basis,Qty outdoor,Qty indoor,Qty option UWB,Status,Notes
-P1,Printed,Core,"plate 2.4 mm, battery bay, arm saddles, belly feet, tail with receiver seat and two UWB holes",PETG black,STEP/Parts/ACwing_Mech_B1_Core.step,28.9,slicer-type estimate,1,1,0,MEASURE KITS FIRST,"Plate top on the bed; 4 walls, 40 % infill; no supports"
+P1,Printed,Core,"plate 2.4 mm, battery bay, arm saddles, belly feet, tail with receiver seat",PETG black,STEP/Parts/ACwing_Mech_B1_Core.step,28.8,slicer-type estimate,1,1,0,MEASURE KITS FIRST,"Plate top on the bed; 4 walls, 40 % infill; no supports"
 P2,Printed,"Arm, front","hollow box arm with leg, motor radius 85.5 mm, channel for the motor leads",PETG white,STEP/Parts/ACwing_Mech_B1_Arm_front.step,3.9,slicer-type estimate,2,2,0,MEASURE KITS FIRST,"Top face on the bed; 2 walls, 15 %; no supports"
 P3,Printed,"Arm, rear",as P2,PETG orange,STEP/Parts/ACwing_Mech_B1_Arm_rear.step,3.9,slicer-type estimate,2,2,0,MEASURE KITS FIRST,As P2; the colour shows the tail
 P4,Printed,GPS arch,"board underside 65 mm above the plate, GPS pilots 8 mm deep",PETG black,STEP/Parts/ACwing_Mech_B1_GPS_arch.step,5.58,slicer-type estimate,2,0,0,MEASURE KITS FIRST,"Two equal prints, flat; 3 walls, 100 %; no supports"
@@ -49,8 +49,8 @@ W3,Harness,"Qwiic cable, FC to GPS","JST-SH 4 pin, route 67 mm on the front righ
 W4,Harness,"Receiver cable, FC J5","JST-GH 4 pin, route 30 mm",-,-,0.4,estimate,1,0,0,measure,
 W5,Harness,"Battery leads, ESC to XT30","AWG16 silicone, 23 and 25 mm",-,-,1.9,estimate,1,1,0,measure,Same length and side by side: the loop is seen by the compass
 W6,Harness,Capacitor leads,10 mm,-,-,0.3,estimate,1,1,0,measure,At most 20 mm
-U1,Option UWB,UWB mount,"portal on the two tail holes, for boards up to 30 x 45 x 8 mm, two cable ties",PETG black,STEP/Parts/ACwing_Mech_B1_Option_UWB_mount.step,3.29,slicer-type estimate,0,0,1,option,"Flat on the bed; 3 walls, 100 %. Leave it off when UWB is not used: nothing else changes"
-U2,Option UWB,UWB module,"at most 30 x 45 x 8 mm and 6 g, antenna upright and free",-,to be chosen,6.0,allowance,0,0,1,"option, TO CHOOSE",On the AUX port J6 of the FC. Not needed for the first flights
-U3,Option UWB,UWB cable,"JST-GH 4 pin on the FC side, 35 mm",-,-,0.5,estimate,0,0,1,option,Route 29 mm
-U4,Option UWB,Screw M2 x 8 with washer and nut,"washer 0.3, mount 3.0, plate 2.4, nut 1.6 mm","Stainless A2, DIN 912","kit K1: M2 set DIN 912 A2, 800 pieces (screwsandmore.de 912-2-box)",0.46,estimate (steel 7.9 g/cm3),0,0,2,option,
-T1,Total,Take-off mass,sum of unit mass x quantity,-,-,,outdoor 245 g / indoor guard B 247 g / UWB option + 11 g,,,,estimate,"Limit 250 g. Nothing has been weighed; likely spread 8 g, so 250 g is not secured. Replace each unit mass with the weighed value"
+U1,Option UWB,UWB board,"one more level of the stack: 46 x 46 x 1.0 mm, holes 3.2 mm on 30.5 x 30.5, module at most 27 x 19.1 x 3.2 mm, antenna at the front edge",-,proposal: STEP/ACwing_Mech_B1_option_UWB_board_envelope.step,7.0,estimate,0,0,1,"option, TO DESIGN",The board does not exist yet. On the AUX port J6 of the FC. Not needed for the first flights
+U2,Option UWB,"Standoff M3 x 12, male-female","between FC and UWB board; the 6 mm stud goes through grommet and FC, 2.0 mm into H1b",Nylon (PA66),"kit K2: Adafruit 4685, M3 nylon set",0.33,volume x 1.14 g/cm3,0,0,4,option,The kit has 10. Measure the stud: at least 5.5 mm
+U3,Option UWB,UWB cable,"JST-GH 4 pin at both ends, 40 mm",-,-,0.5,estimate,0,0,1,option,"Route 25 mm, rear edge, J6 to the same connector above"
+U4,Option UWB,Barometer tube,"7.4 x 11 mm, keeps the propeller wake away from the barometer",PETG black,STEP/Parts/ACwing_Mech_B1_Option_barometer_tube.step,0.23,slicer-type estimate,0,0,1,option,"Upright; 2 walls. With a plug of black open-cell foam, 6 x 13 mm, from H15"
+T1,Total,Take-off mass,sum of unit mass x quantity,-,-,,outdoor 245 g / indoor guard B 247 g / UWB option + 9 g,,,,estimate,"Limit 250 g. Nothing has been weighed; likely spread 8 g, so 250 g is not secured. Replace each unit mass with the weighed value"

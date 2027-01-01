@@ -27,7 +27,7 @@ def printed(name, colour, axis=2, rough=.42, sss=0.):
     t.links.new(co.outputs['Object'], mp.inputs['Vector']); t.links.new(mp.outputs['Vector'], no.inputs['Vector']); t.links.new(no.outputs['Fac'], bu.inputs['Height']); t.links.new(bu.outputs['Normal'], sh.inputs['Normal'])
     if sss: sh.inputs['Subsurface Weight'].default_value = sss; sh.inputs['Subsurface Radius'].default_value = (1, .8, .6); sh.inputs['Subsurface Scale'].default_value = .0006
     return soft(mat)
-FLAT = ('lite_mast.part', 'pack_bar.part', 'uwb_mount.part')      # printed lying on a side
+FLAT = ('lite_mast.part', 'pack_bar.part')      # printed lying on a side
 def plastic(hexa, body):
     ax = 1 if body['file'] in FLAT else 2; key = (hexa, ax)
     if key not in mats:
@@ -51,13 +51,15 @@ SKIP = {'motor.part', 'prop.part', *BOARDS}
 def look(b, face, kind_z):
     f, name = b['file'], (face.get('features') or [''])
     if b.get('material') in ('PETG', 'ASA', 'TPU', 'PC') or f in ('lite_core.part',) : return plastic('#f2f3f0' if kind_z else b['color'], b)
-    if f == 'standoff.part': return NYLON
+    if f in ('standoff.part', 'standoff_mf.part'): return NYLON
+    if f == 'baro_foam.part': return simple('foam', (.02, .02, .022), rough=.95, bevel=0)
     if f == 'grommet.part': return simple('silicone', (.42, .03, .02), rough=.5)
     if f == 'battery.part': return simple('shrink', (.02, .10, .36), rough=.28, coat=.25, grain=.25, scale=260, bevel=0)
     if f == 'capacitor.part': return ALU if kind_z else simple('sleeve', (.012, .014, .022), rough=.3, coat=.2)
     if f == 'power_plug.part': return S and (simple('gold', S.GOLD, metal=1, rough=.26) if 'pins' in name else simple('xt', (.80, .50, .03), rough=.4))
     if f == 'cable_pack.part' and 'plug' in name: return simple('xt', (.80, .50, .03), rough=.4)
-    if f == 'uwb_module.part': return ALU if 'parts' in name else CREAM if 'antenna' in name else simple('uwbpcb', (.006, .035, .15), rough=.3, coat=.4)
+    if f == 'uwb.part':      # proposal: the real board is not designed yet
+        return ALU if 'shield' in name else CREAM if {'antenna', 'plug'} & set(name) else simple('uwbmod', (.012, .012, .014), rough=.4) if 'module' in name else simple('uwbpcb', (.004, .03, .17), rough=.28, coat=.5)
     if f == 'receiver.part': return simple('rx', (.012, .012, .014), rough=.35)
     if f.startswith('cable') or f == 'motor_leads.part':
         if 'xh' in name: return CREAM
@@ -106,10 +108,10 @@ def cap3(x, y, z, flip=False):                       # nylon M3 pan head, about 
     at = T(x, y, z, .7 * x + .4 * y, flip); lathe([(1.45, -3), (1.45, 0), (2.9, 0), (2.9, .9), (2.6, 1.6), (1.9, 2.05), (0, 2.2)], NYLON, at, 40)
     for a in (0, math.pi / 2): prism([(-1.5, -.28), (1.5, -.28), (1.5, .28), (-1.5, .28)], 2.0, 2.215, DARK, at @ Matrix.Rotation(a, 4, 'Z'))
 def nut(x, y, z, af, h, mat): at = T(x, y, z, .2); prism(hexa(af / 1.732), 0, h, mat, at)
-files = {b['file'] for b in D['bodies']}; PL = -12.6; C = 60.4576; q = (1, -1)
+files = {b['file'] for b in D['bodies']}; PL = -12.6; DECK = 13. if 'uwb.part' in files else 0.; C = 60.4576; q = (1, -1)
 for sx in q:
     for sy in q:
-        cap2(33.234 * sx, 33.234 * sy, PL); nut(22.5 * sx, 22.5 * sy, PL + 1.6, 5.5, 2.3, NYLON); cap3(15.25 * sx, 15.25 * sy, PL + 20.1 + 5.4)
+        cap2(33.234 * sx, 33.234 * sy, PL); nut(22.5 * sx, 22.5 * sy, PL + 1.6, 5.5, 2.3, NYLON); cap3(15.25 * sx, 15.25 * sy, PL + 20.1 + 5.4 + DECK)
         if 'gps.part' in files: cap3(15.25 * sx, 15.25 * sy, PL + 66 + 2.5); cap2(36.5 * sx, 15.75 * sy, PL + 3)
         elif sx > 0: cap2(36.5, 15.75 * sy, PL)
         if any(f.startswith('guard') for f in files): cap3(70.711 * sx, 70.711 * sy, PL - 2.4 + 8 + 2.8); cap3(70.711 * sx, 70.711 * sy, PL - 2.4 - 6, True)
@@ -117,7 +119,6 @@ for sx in q:
         for u in q:
             for v in q: d = Vector((C * sx, C * sy)) + Vector((4.5 * u * math.cos(a) - 4.5 * v * math.sin(a), 4.5 * u * math.sin(a) + 4.5 * v * math.cos(a))); CUT and sy > 0 or cap2(d.x, d.y, PL - 2.4 - 4, True)
 for sx in q: cap2(8 * sx, -.4 + 6.2, PL - 36.9 + (0), True) if False else None
-if 'uwb_mount.part' in files: [cap2(5 * sx, -45, PL + 3) for sx in q]; [nut(5 * sx, -45, PL - 4, 4, 1.6, STEEL) for sx in q]
 # motors: open bell, windings, base; envelope of the F1404
 RED = simple('anod', (.30, .012, .010), metal=1, rough=.30, bevel=.1); BLACK = simple('anodb', (.02, .02, .022), metal=1, rough=.38, bevel=.1); COPPER = simple('copper', (.62, .20, .06), metal=1, rough=.33, bevel=0); IRON = simple('lam', (.10, .10, .11), metal=1, rough=.5, bevel=0)
 def motor(x, y, a):
@@ -151,7 +152,7 @@ for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
     if not (CUT and sy > 0): motor(C * sx, C * sy, .3 + i); prop(C * sx, C * sy, .5 + 1.31 * i, sx * sy)
 floor = S.lowest()
 V = {  # direction to the camera, centre mm, radius mm, height / width, exposure
- 'hero': ((.95, -1.1, .62), (0, 0, 6), 104, .66), 'guard': ((.80, -1.2, .95), (0, 0, -12), 122, .66), 'cables': ((1.25, .62, .30), (30, 6, -16), 45, .66), 'uwb': ((.80, -1.15, .50), (4, -8, 4), 110, .68),
+ 'hero': ((.95, -1.1, .62), (0, 0, 6), 104, .66), 'guard': ((.80, -1.2, .95), (0, 0, -12), 122, .66), 'cables': ((1.25, .62, .30), (30, 6, -16), 45, .66), 'uwb': ((.80, -1.2, .80), (2, -2, -4), 116, .68), 'level': ((1.05, 1.0, .42), (0, 0, 14), 36, .72),
  'top': ((0, -.0001, 1), (0, 0, 0), 122, 1.), 'below': ((.7, 1.1, -.75), (0, 0, -12), 98, .7), 'battery': ((.62, 1.25, .36), (14, 14, -20), 47, .66), 'battery2': ((1.0, 1.0, -.25), (16, 14, -20), 50, .66)}[view]
 if view in ('below', 'battery2'): floor = -.6
 S.studio(V[0], Vector(V[1]) * MM, V[2] * MM, floor, width, V[3], samples, out, lens=85, stop=0., paper=(.30, .31, .33), exposure=.05)

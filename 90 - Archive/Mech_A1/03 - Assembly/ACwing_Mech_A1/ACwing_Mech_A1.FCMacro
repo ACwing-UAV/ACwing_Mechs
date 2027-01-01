@@ -73,10 +73,11 @@ REFERENCE = [('ACwing_Ref_motors_8520_x4.stl', 'Motors_8520', (0.72, 0.72, 0.72)
              ('ACwing_Ref_props_55mm_front_x2.stl', 'Props_front_green', (0.16, 0.67, 0.31), 40),
              ('ACwing_Ref_props_55mm_rear_x2.stl', 'Props_rear', (0.50, 0.70, 0.90), 55),
              ('ACwing_Ref_motor_leads_x4.stl', 'Motor_leads', (0.75, 0.22, 0.17), 0)]
-HW_FILES = {'ESC': os.path.join('00 - Docs', '01 - ESC_1S_Docs', 'ACwing_ESC1S_A.step'),
-            'FC': os.path.join('00 - Docs', '00 - FC_Docs', 'ACwing_FC_A.step'),
-            'GPS': os.path.join('00 - Docs', '02 - GPS_Docs', 'ACwing_GPS_A.step'),
-            'FLOW': os.path.join('00 - Docs', '03 - FLOW_Docs', 'ACwing_Flow_A.step')}
+# The boards of Mech A1 are archived in ACwing_HW too; the flow board is the current one
+HW_FILES = {'ESC': os.path.join('90 - Archive', '00 - Docs', 'ESC_1S', 'ACwing_ESC1S_A.step'),
+            'FC': os.path.join('90 - Archive', '00 - Docs', 'FC_A', 'ACwing_FC_A.step'),
+            'GPS': os.path.join('90 - Archive', '00 - Docs', 'GPS_A_B', 'ACwing_GPS_A.step'),
+            'FLOW': os.path.join('00 - Docs', '03 - FLOW_Docs', 'ACwing_Flow.step')}
 KICAD_CENTRE = (150.0, -100.0)   # board centre in the KiCad STEP exports (X = 150 + u, Y = -(100 - v))
 
 
@@ -109,8 +110,9 @@ def repo_root(start):
 
 def find_hw(root):
     cands = [HW_DIR] if HW_DIR else []
-    up = os.path.dirname(root)
-    cands += [os.path.join(up, n) for n in ('ACwing_HW', 'acwing_hw', 'hw')] + [os.path.join(root, 'hw')]
+    repo = os.path.dirname(os.path.dirname(root))   # root = 90 - Archive/Mech_A1 of this repository
+    for d in (os.path.dirname(repo), repo):
+        cands += [os.path.join(d, n) for n in ('ACwing_HW', 'acwing_hw', 'hw')]
     for c in cands:
         if c and os.path.exists(os.path.join(c, HW_FILES['FC'])):
             return c
