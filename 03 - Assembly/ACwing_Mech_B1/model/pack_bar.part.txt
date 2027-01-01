@@ -1,0 +1,19 @@
+partdown 2
+part "Pack snap bar" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 4, infill: 100)
+  // why: the frame's specification asks for a hold that does not depend on the strap alone.
+  // Slides through both front posts across the face of the pack; two prongs snap out behind the far post. Squeeze them to release
+  param span: length = 30 "Outside width of the two posts"
+  let e = span / 2 + 0.4
+  sketch bar_plan on xy {
+    bar = rect(2 * e + 1, 5, center: [0, 0]) + rect(2, 9, center: [e + 1, 0], corner: 0.8)
+    prongs = polygon([[-e, -2.5], [-e, -3.3], [-e - 1, -3.3], [-e - 5, -1.6], [-e - 5, 1.6], [-e - 1, 3.3], [-e, 3.3], [-e, 2.5]])
+    split = slot(from: [-e - 6, 0], to: [-e + 6, 0], width: 1.8)
+    outline = bar + prongs - split
+  }
+  bar = extrude(bar_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [5, 0])
+}

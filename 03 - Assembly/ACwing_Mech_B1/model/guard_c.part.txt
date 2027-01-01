@@ -1,0 +1,12 @@
+partdown 2
+part "Guard C, traces" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 3, infill: 15)
+  // One loop, turned from the arm's axes into the drone's axes: x right, y front
+  loop = import("guard_c_loop.part", origin: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.70710678, -0.70710678, 0]))
+  left_loop = mirror(loop, across: yz)
+  rear_loops = mirror(loop + left_loop, across: xz)
+  frame mount = place(origin: [0, 0, -8], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

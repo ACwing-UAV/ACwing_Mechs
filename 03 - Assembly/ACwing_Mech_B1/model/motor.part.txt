@@ -1,0 +1,18 @@
+partdown 2
+part "T-Motor F1404 2900KV" {
+  bought
+  mass 9.34 g
+  color "#a8adb4"
+  // rough: outer envelope from the maker's drawing, 17.9 x 16.6 mm with the shaft
+  sketch base_plan on xy { base = circle(d: 12) }
+  base = extrude(base_plan, 3)
+  sketch bell_plan on xy(3) { bell = circle(d: 17.9) }
+  bell = extrude(bell_plan, 10.5)
+  sketch shaft_plan on xy(13.5) { shaft = circle(d: 5) }
+  boss = extrude(shaft_plan, 1.5)
+  sketch tip_plan on xy(15) { tip = circle(d: 2) }
+  tip = extrude(tip_plan, 1.6)
+  color bell.sides "#c0392b"
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame prop_seat = place(origin: [0, 0, 15], z: [0, 0, 1], x: [1, 0, 0])
+}

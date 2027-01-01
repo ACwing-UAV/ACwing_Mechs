@@ -1,0 +1,12 @@
+partdown 2
+part "Capacitor 470 uF 35 V" {
+  bought
+  // Low-ESR electrolytic, 10 x 20 mm envelope. One is enough for hover; the second place is for flights above 6 A per motor
+  mass 2.6 g
+  color "#3a3f46"
+  sketch can_plan on xy { can = circle(d: 10) }
+  can = extrude(can_plan, 20, down: true)
+  rim = fillet(edges(can.end, can.sides), 0.8)
+  color can.start "#b9bec4"
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

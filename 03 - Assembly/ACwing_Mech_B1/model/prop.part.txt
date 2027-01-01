@@ -1,0 +1,14 @@
+partdown 2
+part "HQ 3520 three-blade prop" {
+  bought
+  mass 1.8 g
+  color "#e9ecef"
+  // rough: straight blades at a mean 14 deg pitch; the real blade is twisted and tapered
+  sketch hub_plan on xy { hub = circle(d: 8) }
+  hub = extrude(hub_plan, 5)
+  sketch blade_section on yz(3) { section = rect(8, 1.1, center: [0, 2.5], turn: 14 deg) }
+  blade = extrude(blade_section, 41.45)
+  more_blades = spin(blade, count: 3, about: z)
+  shaft_bore = hole(hub.end, at: [0, 0], d: 2.2)
+  frame hub_base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

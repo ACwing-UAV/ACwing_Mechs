@@ -1,0 +1,36 @@
+partdown 2
+part "ACwing GPS rev A" {
+  bought
+  mass 25 g
+  color "#5650c4"
+  // Components from ACwing_GPS.step (31 December 2026), antenna 25 x 25 x 8.3 mm with glue. Compass below at the front edge
+  sketch board_plan on xy { board = rect(50, 50, corner: 3.5) }
+  board = extrude(board_plan, 1.0)
+  holes = hole(board.end, at: [[15.25, 15.25], [-15.25, 15.25], [-15.25, -15.25], [15.25, -15.25]], d: 3.2)
+  sketch chip_t0_plan on xy(0.95) { s = rect(2.2, 2.2, center: [-2.5, 0]) }
+  chip_t0 = extrude(chip_t0_plan, 8.55)
+  sketch chip_b1_plan on xy(0.05) { s = rect(0.8, 0.8, center: [-2.5, 0]) }
+  chip_b1 = extrude(chip_b1_plan, 0.55, down: true)
+  sketch chip_b2_plan on xy(0.05) { s = rect(1.6, 0.8, center: [15.9, -2.3]) + rect(2, 2, center: [0, 21.75]) + rect(9.7, 10.1, center: [8.2, 3.3]) + rect(1.6, 0.8, center: [16.1, 7.4]) }
+  chip_b2 = extrude(chip_b2_plan, 1.05, down: true)
+  sketch plug_b3_plan on xy(0.05) { s = rect(4.25, 6, center: [22.31, 0]) + rect(4.25, 6, center: [-22.31, 0]) }
+  plug_b3 = extrude(plug_b3_plan, 3.04, down: true)
+  sketch metal_b4_plan on xy(0.05) { s = rect(9.3, 9.7, center: [8.2, 3.3]) }
+  metal_b4 = extrude(metal_b4_plan, 2.54, down: true)
+  sketch patch_plan on xy(0.95) { patch = rect(25, 25, corner: 1) }
+  patch = extrude(patch_plan, 8.3)
+  color patch.end "#e9e4d6"
+  color patch.sides "#d9b27a"
+  color chip_t0.end "#26282c"
+  color chip_t0.sides "#26282c"
+  color chip_b1.end "#26282c"
+  color chip_b1.sides "#26282c"
+  color chip_b2.end "#26282c"
+  color chip_b2.sides "#26282c"
+  color plug_b3.end "#f0efe8"
+  color plug_b3.sides "#f0efe8"
+  color metal_b4.end "#b9bec4"
+  color metal_b4.sides "#b9bec4"
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 1.0], z: [0, 0, 1], x: [1, 0, 0])
+}

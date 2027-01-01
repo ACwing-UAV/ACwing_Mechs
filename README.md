@@ -21,6 +21,12 @@
   translucent electronics cover. Path-traced render (Blender Cycles, one light).</em>
 </p>
 
+<p align="center">
+  <img alt="ACwing Mech B1 rev A, brushless 3.5 inch frame, outdoor version with GPS (path-traced render)" src="00%20-%20Docs/01%20-%20Mech_B1_Docs/Renders/ACwing_Mech_B1_outdoor.webp" width="720">
+  <br>
+  <em>Mech B1 rev A: brushless 3.5 inch frame for the rev A boards, outdoor version. Design only, not built yet. Path-traced render.</em>
+</p>
+
 **ACwing** is an open project for small multirotors. This repository holds the
 mechanical design. The other parts of the project:
 
@@ -73,16 +79,18 @@ the **STL/3MF** with material, layer height and orientation.
 | Release | Contents | Fits | Docs |
 |---|---|---|---|
 | **Mech A1** | modular frame A1 (body, 4 guard baskets, 4 motor cups; rev M 2026-11-15, printed without supports), battery + flow trays T400 / T800 / T1200, stack spacers, TPU motor sleeves, translucent electronics cover | ESC 1S rev A, FC rev A (layout 2026-11-08, 1.0 mm boards), Flow rev A, GPS rev A (option); frame RM 52 with the wave guards (print-first, 2026-11-12) | [`00 - Docs/00 - Mech_A1_Docs`](00%20-%20Docs/00%20-%20Mech_A1_Docs/README.md) · macro [`03 - Assembly/ACwing_Mech_A1`](03%20-%20Assembly/ACwing_Mech_A1/README.md) |
-| **Mech B1** (in design, nothing built) | brushless 3.5 inch frame, outdoor with GPS arch or indoor with guard; only the parts list and the screw plan are here so far | FC rev B, GPS rev C, Flow rev A, commercial ESC 4-in-1 | [parts list](00%20-%20Docs/01%20-%20Mech_B1_Docs/ACwing_Mech_B1_BoM.csv) · [screws from two kits](00%20-%20Docs/01%20-%20Mech_B1_Docs/ACwing_Mech_B1_screw_kits.md) |
+| **Mech B1 rev A** (design complete, **nothing printed or built yet**) | brushless 3.5 inch frame: outdoor with GPS arches, indoor with propeller guard B (or C); UWB mount as an option | the rev A boards: FC, ESC, GPS, Flow (ACwing_HW `368a190`) | [`00 - Docs/01 - Mech_B1_Docs`](00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md) · source [`03 - Assembly/ACwing_Mech_B1`](03%20-%20Assembly/ACwing_Mech_B1/README.md) |
 
 ```
 00 - Docs/00 - Mech_A1_Docs/       README (print + build guide), BoM (xlsx/csv), Prints/, STEP/, Renders/, Checks/, design notes
+00 - Docs/01 - Mech_B1_Docs/       README (build pack), BoM (csv), screw plan, STEP/ (parts, drones), Renders/
 01 - Frame/Frame_A1/               ACwing_Frame_A1_body.stl, _basket_<pos>.stl, _cup_<pos>.stl
 02 - Mounts/Battery_Trays_A1/      ACwing_Tray_A1_T400/T800/T1200.stl
 02 - Mounts/Stack_Spacers/         ACwing_Stack_Spacers_A1_S0x4_S1x4_S2x4.stl
 02 - Mounts/Electronics_Cover_A1/  ACwing_Cover_A1_indoor.stl, ACwing_Cover_A1_gps.stl
 02 - Mounts/Motor_Sleeves/         ACwing_Motor_Sleeve_A1_x4.stl
 03 - Assembly/ACwing_Mech_A1/      ACwing_Mech_A1.FCMacro, ACwing_Mech_A1_data.json, reference/ (motors, props, leads)
+03 - Assembly/ACwing_Mech_B1/      model/ (native source, text), render/ (scripts of the pictures)
 ```
 
 ## Large files (Git LFS)
@@ -96,7 +104,7 @@ git lfs install
 ```
 
 Without Git LFS, a clone gets small pointer files in place of the models.
-STEP and DXF are text and stay in plain Git, so their changes show in diffs. Renders (PNG), GLB views and
+STEP and DXF are text and stay in plain Git, so their changes show in diffs. Renders of B1 are WebP and stay in plain Git. Renders (PNG), GLB views and
 spreadsheets (XLSX) go to Git LFS as well; Markdown, CSV, JSON and the FreeCAD macros are plain text.
 
 ## License

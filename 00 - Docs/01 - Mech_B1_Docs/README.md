@@ -1,0 +1,118 @@
+# ACwing Mech B1 rev A – build pack
+
+**Project:** ACwing · **Author:** Andrea Cirillo · **Date:** 2026-12-31 · **Overview:** [repository README](../../README.md)
+
+![Mech B1 rev A outdoor](Renders/ACwing_Mech_B1_outdoor.webp)
+
+Brushless frame for 3.5 inch propellers and the **rev A boards** (FC, ESC, GPS, Flow). One core, two versions: **outdoor** with
+GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
+
+> **Nothing has been printed, built or measured yet.** Strength and mass are calculated on the model. The frames called rev A and
+> rev B until 28 December (55 mm boards, commercial ESC) are outdated; this is the first frame for the new boards.
+
+| Indoor, guard B (main) | Indoor, guard C (alternative) |
+|---|---|
+| ![Guard B](Renders/ACwing_Mech_B1_indoor_guard_B.webp) | ![Guard C](Renders/ACwing_Mech_B1_indoor_guard_C.webp) |
+
+## Contents
+
+| Path | What |
+|---|---|
+| [`ACwing_Mech_B1_BoM.csv`](ACwing_Mech_B1_BoM.csv) | parts list with quantities outdoor, indoor and for the UWB option, masses, print settings |
+| [`ACwing_Mech_B1_screw_kits.md`](ACwing_Mech_B1_screw_kits.md) | every screw from two kits, with the check of the lengths |
+| `STEP/Parts/` | the 15 printed parts. Bambu Studio opens STEP files directly: turn each part as the parts list says |
+| `STEP/` | the complete drone, outdoor and indoor with guard B. Boards, motors and propellers are simple envelopes |
+| `Renders/` | pictures of this page |
+| [`03 - Assembly/ACwing_Mech_B1`](../../03%20-%20Assembly/ACwing_Mech_B1/README.md) | source of the model and of the pictures |
+
+## Build order
+
+1. Buy the two kits, the battery and the XT30. **Measure** nylon heads (model: 6.0 mm or less), nuts and standoffs (5.5 mm), the XT30 body and
+   **the free length of the battery lead**.
+2. Print one arm, both stack feet and the core. Pull test on one arm: section 5 of the screw plan. Only then print the rest.
+3. Thread the motor leads: into the opening on top of the arm, out at its side. Sleeve at both openings. Do not cut them yet.
+4. Put the four ESC screws into the stack feet from below, then screw arms, core and feet together.
+5. ESC on the feet, 12 mm standoffs on its screws. Motor leads through the comb. Cut them to 73 to 82 mm, solder. Solder battery leads and capacitor.
+6. XT30 into the clamp, clamp under the plate. Flow board and its cover below the floor.
+7. Grommets, FC, cables, cover. Then the arches with the GPS, or the guard.
+8. Propellers last, after the bench tests.
+
+## Battery and power cable
+
+![Battery lead](Renders/ACwing_Mech_B1_battery.webp)
+
+*The two front arms and the flow cable are left out, to show the pack and its lead.*
+
+| Cable | Route | Length |
+|---|---|---|
+| Battery lead with XT30 | front end of the pack, round the right strap post, below the front right arm | **76 mm needed** |
+| XT30 to ESC | from the plug up behind the side strip | 23 / 25 mm, AWG16 |
+| Capacitor | beside the battery pads | 10 mm, at most 20 mm |
+| Balance lead | plug tucked in front of the pack | – |
+
+- The plug points **40° to the front**. Pointing right it would need 88 mm of lead.
+- The seller of the 550 mAh pack does not give the lead length. **Measure it before printing the clamp.** If it is shorter, solder a longer lead on
+  the pack, one wire at a time, or use a short XT30 extension.
+![Power cables on the complete drone](Renders/ACwing_Mech_B1_power_cables.webp)
+
+- Magnetic field of these cables at the GPS compass: about 3 µT at 34 A. Compare the heading at rest and at full throttle, propellers off.
+
+## Motor leads
+
+Three AWG24 per motor, twisted, inside the hollow arm for the length that lies under the propeller, then along the plate and through
+the comb of the stack foot. The comb takes the pull, not the solder. They stay at least 10 mm below the blades.
+
+![From below](Renders/ACwing_Mech_B1_below.webp)
+
+## Option: UWB module
+
+![UWB option](Renders/ACwing_Mech_B1_option_UWB.webp)
+
+**The drone is complete without it.** The core only has two 2.3 mm holes at the tail. For UWB, add four items of the group "Option UWB" of the
+parts list: a flat printed mount (3.3 g), two M2 x 8 with nuts, two cable ties, a cable of about 35 mm to the AUX port of the FC.
+
+- Room for a board up to 30 x 45 x 8 mm and 6 g, antenna upright above the frame. The module is **not chosen**; the board on the picture is a placeholder.
+- USB-C and AUX plug stay reachable between the posts. The mount stands where the ELRS receiver sits outdoors: the option is for the **indoor** version.
+- It adds about 11 g: see the masses below.
+
+## Mass (estimate, one capacitor)
+
+| Version | Take-off |
+|---|---|
+| Outdoor | 245 g |
+| Indoor, guard B | 247 g |
+| Indoor, guard C | 250 g |
+| Indoor, guard B, with the UWB option | **258 g** |
+
+The spread is about 8 g. **250 g is not secured in any version and is exceeded with UWB.** Weigh the parts and correct the parts list.
+
+## Strength
+
+Goal 1.5 for a typical print and a short load.
+
+| Case | Factor |
+|---|---|
+| Arm: 20 N sideways at the motor / at the tip / 20 N up / 25 N on the leg | 1.54 / 1.85 / 1.66 / 2.5 (rough) |
+| Core: flat landing / landing on one corner / 40 N on the plug / strap | 1.95 / 1.58 / 2.40 / 2.46 |
+| Plug clamp 40 N / stack foot / snap bar | 2.37 / 2.38 / 1.80 |
+| GPS arches, 15 N sideways / fore-aft | 6.5 / 2.0 |
+| UWB mount, 5 N at the top | 1.6 (rough) |
+| Guard B, 20 N: side / corner / **weakest place** | 1.93 / 1.85 / **1.42** |
+| Guard C, 20 N: outermost point / corner / **weakest place** | 1.60 / 1.55 / **1.41** |
+
+- Both guards miss the goal by about 6 % between two supports. They bend by less than the 6 mm to the blades.
+- 20 N is about a direct hit at 0.5 m/s: the guards are bumpers for slow contacts, **not crash or finger protection**.
+- Not covered: nylon screws, vibration, fatigue, heat.
+
+![Indoor from above](Renders/ACwing_Mech_B1_indoor_top.webp)
+
+## Open
+
+1. Measure: battery lead, XT30, capacitor, nylon heads and nuts, gap beside the FC-ESC plug (0.7 mm on the model).
+2. Pull test of one arm, 30 N test of the plug clamp, tap test of the FC grommets (at most 0.8 N/mm per corner).
+3. Propeller on the F1404: hub and screw pattern are not confirmed.
+4. UWB module: to be chosen.
+
+**About the pictures:** path-traced with Blender from the 3D model. Copper and legend of the boards come from the Gerber files that are ordered, the
+components from their STEP models. Motors, propeller blades and screws are drawn by hand after the real type; the battery strap, solder and
+the filament lines at true size are missing. Do not measure on them.

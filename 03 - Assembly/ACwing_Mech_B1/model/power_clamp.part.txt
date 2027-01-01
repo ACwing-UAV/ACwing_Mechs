@@ -1,0 +1,39 @@
+partdown 2
+part "Battery plug clamp" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 4, infill: 100)
+  // Hangs the XT30 under the side strip, on the two right arch screws. The plug points 40 degrees to the front, toward the
+  // battery cable, which comes round the front right corner: 25 mm less cable than a plug that points to the right.
+  // Lips at both ends hold the plug body, so pulling the battery off loads the plate and not the ESC pads.
+  // z 0 is the underside of the plate. Prints with the floor on the bed, open side up
+  param plug_a: angle = 40 in 0..45 "Plug direction, from the right toward the front"
+  param len: length = 9.4 in 8..12 "XT30 body length"
+  param plug_w: length = 10.2 in 9.8..10.8 "XT30 width"
+  param plug_h: length = 5.2 in 4.8..5.6 "XT30 height"
+  param floor_t: length = 2.2 in 1.8..3 "Floor under the plug"
+  param nut_z: length = 3 in 2.4..3.4 "Nut pocket depth"
+  param lip: length = 0.9 in 0.6..1.4 "Lips that hold the body"
+  let cx = 1.9
+  let cy = -1.52
+  let h = plug_h + 0.02
+  let outer = formula(is: turn(rect(len + 2.6, plug_w + 4.3, corner: 1.4), plug_a))
+  sketch floor_plan on xy(-h - floor_t) {
+    floor = move(outer(), by: [cx, cy]) + slot(from: [-2.5, 15.75], to: [cx + 0.5, cy + 2], width: 7.8) + slot(from: [-2.5, -15.75], to: [cx - 0.5, cy - 2], width: 7.8)
+  }
+  floor = extrude(floor_plan, floor_t)
+  sketch wall_plan on xy(-h - 0.1) { walls = move(outer() - turn(rect(len + 0.2, plug_w + 0.3), plug_a), by: [cx, cy]) }
+  walls = extrude(wall_plan, h + 0.1)
+  sketch column_plan on xy(-h - floor_t) { columns = repeat(circle(d: 7.8), at: [[-2.5, 15.75], [-2.5, -15.75]]) }
+  columns = extrude(column_plan, h + floor_t)
+  // Mouth and rear opening, smaller than the body by the lips
+  sketch mouth_plan on xy(0.1) { mouth = move(turn(rect(len + 8, plug_w - 2 * lip), plug_a), by: [cx, cy]) }
+  mouth = cut(mouth_plan, depth: h - lip + 0.1)
+  sketch bolt_plan on xy(0.1) { bolts = repeat(circle(d: 2.3), at: [[-2.5, 15.75], [-2.5, -15.75]]) }
+  bolts = cut(bolt_plan, depth: 9)
+  // Nut pockets from below: M2 x 12 with the arch foot, M2 x 10 without
+  sketch nut_plan on xy(-h - floor_t + nut_z) { nuts = repeat(polygon([[2.125, 1.227], [0, 2.454], [-2.125, 1.227], [-2.125, -1.227], [0, -2.454], [2.125, -1.227]]), at: [[-2.5, 15.75], [-2.5, -15.75]]) }
+  nuts = cut(nut_plan, depth: nut_z + 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -h - floor_t], z: [0, 0, -1], x: [1, 0, 0])
+}

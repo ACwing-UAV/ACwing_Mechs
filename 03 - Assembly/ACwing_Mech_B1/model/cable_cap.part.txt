@@ -1,0 +1,12 @@
+partdown 2
+part "Capacitor leads, insulated" {
+  bought
+  mass 0.3 g
+  color "#c0392b"
+  // Below 20 mm, as the ESC asks
+  wire0 = tube(along: spline([[23.30, -3.70, 1.80], [24.40, -3.90, 3.20], [24.60, -4.30, 5.60], [22.90, -4.35, 7.30], [19.60, -4.35, 7.30]]), d: 0.9)
+  wire1 = tube(along: spline([[23.30, -8.70, 1.80], [24.40, -8.20, 3.20], [24.60, -7.60, 5.60], [22.90, -7.55, 7.30], [19.60, -7.55, 7.30]]), d: 0.9)
+  color wire0.sides "#c0392b"
+  color wire1.sides "#17191c"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

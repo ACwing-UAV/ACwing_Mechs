@@ -1,0 +1,43 @@
+partdown 2
+part "Guard C loop, traces" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 3, infill: 15)
+  // Drawn in the arm's axes; z 0 is 8 mm above the arm top: the frame stands on four posts. The blades sweep z 8 to 11 here
+  param motor_r: length = 85.5 in 72..95 "Motor axis from the frame centre"
+  param gap_r: length = 50.4 in 47..52 "Inner radius, 6 mm from the blade tips"
+  param wall: length = 0.84 in 0.8..1.7 "Band, two print lines"
+  param top: length = 12.5 in 11..20 "Band top above the underside"
+  param lip: length = 2.4 in 1..4 "Rim flare and foot, a channel that is stiff against a wall"
+  let m = motor_r
+  let ro = gap_r + wall
+  // Band at blade height with a foot hoop; the 45 degree flare is the stiff rim that meets a wall first
+  sketch wall_profile on xz { profile = polygon([[m + gap_r, 0], [m + ro + lip, 0], [m + ro + lip, 0.8], [m + ro, 0.8], [m + ro, top - 0.8 - lip], [m + ro + lip, top - 0.8], [m + ro + lip, top], [m + gap_r, top]]) }
+  band = revolve(wall_profile, axis: y, at: m)
+  // Windows leaning 45 degrees, in pairs between the supports
+  frame wall_plane = place(origin: [m, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch window_plan on wall_plane { windows = polygon([[-79.078, 2.6], [-74.278, 2.6], [-69.478, 7.4], [-74.278, 7.4]], corner: 1.2) + polygon([[-65.078, 2.6], [-60.278, 2.6], [-55.478, 7.4], [-60.278, 7.4]], corner: 1.2) + polygon([[-32.867, 2.6], [-28.067, 2.6], [-23.267, 7.4], [-28.067, 7.4]], corner: 1.2) + polygon([[-18.867, 2.6], [-14.067, 2.6], [-9.267, 7.4], [-14.067, 7.4]], corner: 1.2) + polygon([[8.467, 2.6], [13.267, 2.6], [18.067, 7.4], [13.267, 7.4]], corner: 1.2) + polygon([[22.467, 2.6], [27.267, 2.6], [32.067, 7.4], [27.267, 7.4]], corner: 1.2) + polygon([[54.678, 2.6], [59.478, 2.6], [64.278, 7.4], [59.478, 7.4]], corner: 1.2) + polygon([[68.678, 2.6], [73.478, 2.6], [78.278, 7.4], [73.478, 7.4]], corner: 1.2) }
+  windows = cut(window_plan, depth: wall + 0.3, wrap: band.near([m + ro, 0, 5.85]))
+  // Open toward the body, clear of the electronics
+  sketch gap_plan on xy(top + 1) { opening = move(polygon([[0, 0], [-90, 76.87], [-90, -76.87]]), by: [m, 0]) }
+  ring_gap = cut(gap_plan, depth: top + 2)
+  // Pillars fill the channel behind every spoke: they carry a knock on the rim down into the spoke
+  sketch pillar_plan on xy { pillars = stroke([[73.087, -49.054], [72.415, -51.710]], width: 8.4) + stroke([[120.267, -36.765], [122.149, -38.755]], width: 8.4) + stroke([[136.100, 0.000], [138.840, 0.000]], width: 8.4) + stroke([[120.267, 36.765], [122.149, 38.755]], width: 8.4) + stroke([[73.087, 49.054], [72.415, 51.710]], width: 8.4) }
+  pillars = extrude(pillar_plan, top)
+  // Spokes run as printed-circuit traces, 45 degree bends, each ending in a ring
+  sketch trace_plan on xy { traces = stroke([[100.000, 0.000], [133.400, 0.000]], width: 2.2) + stroke([[101.600, 0.000], [101.600, 18.000], [118.413, 34.802]], width: 2.2) + stroke([[98.400, 0.000], [98.400, 22.000], [73.766, 46.440]], width: 2.2) + stroke([[101.600, 0.000], [101.600, -18.000], [118.413, -34.802]], width: 2.2) + stroke([[98.400, 0.000], [98.400, -22.000], [73.766, -46.440]], width: 2.2) + circle(d: 5.6, center: [133.400, 0.000]) + circle(d: 5.6, center: [118.413, 34.802]) + circle(d: 5.6, center: [73.766, 46.440]) + circle(d: 5.6, center: [118.413, -34.802]) + circle(d: 5.6, center: [73.766, -46.440]) }
+  traces = extrude(trace_plan, 4.9)
+  sketch via_plan on xy(5) { bores = circle(d: 2.2, center: [133.400, 0.000]) + circle(d: 2.2, center: [118.413, 34.802]) + circle(d: 2.2, center: [73.766, 46.440]) + circle(d: 2.2, center: [118.413, -34.802]) + circle(d: 2.2, center: [73.766, -46.440]) }
+  vias = cut(via_plan, depth: 6)
+  sketch link_plan on xy { links = stroke([[47.189, 33.361], [40.275, 40.275]], width: 2.4) + stroke([[52.139, 38.311], [45.225, 45.225]], width: 2.4) + stroke([[47.189, -33.361], [40.275, -40.275]], width: 2.4) + stroke([[52.139, -38.311], [45.225, -45.225]], width: 2.4) }
+  links = extrude(link_plan, top)
+  // Screw pad: an M3 x 6 nylon screw from above into the 8 mm standoff
+  sketch pad_plan on xy { pads = circle(d: 9.2, center: [100, 0]) }
+  pads = extrude(pad_plan, 4.8)
+  sketch bore_plan on xy(6) { bores = circle(d: 3.2, center: [100, 0]) }
+  screws = cut(bore_plan, depth: 7)
+  sketch head_plan on xy(6) { heads = circle(d: 6.4, center: [100, 0]) }
+  heads = cut(head_plan, depth: 3.2)
+  frame mount = place(origin: [0, 0, -8], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(pads.start, at: [100, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Nylon standoff M3, female-female" {
+  bought
+  material "PA66" (density: 0.00114 g/mm3)
+  color "#17191c"
+  // Kit of black nylon M3 parts (Adafruit 4685): 10 mm in the stack, 8 mm under the guard. 5.5 mm across flats, not measured yet
+  param length: length = 10 in 6..12 "Length"
+  sketch hex_plan on xy { hex = polygon([[2.75, 1.588], [0, 3.175], [-2.75, 1.588], [-2.75, -1.588], [0, -3.175], [2.75, -1.588]]) - circle(d: 2.6) }
+  body = extrude(hex_plan, length)
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}
