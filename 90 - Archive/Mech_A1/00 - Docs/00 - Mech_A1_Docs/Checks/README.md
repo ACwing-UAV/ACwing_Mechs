@@ -1,5 +1,9 @@
 # Mech A1 – checks
 
+> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../../../../../00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md).
+> The boards called FC rev A, ESC 1S rev A and GPS rev A on this page are the old ones, in `90 - Archive` of ACwing_HW.
+> Mech A1 does **not** fit the rev A boards of today. Folder paths on this page start at `90 - Archive/Mech_A1/`.
+
 ## Rev M (2026-11-15)
 
 All the files below were rerun on **rev M** (modular frame: body + 4 baskets + 4 cups, stack 4.5 mm higher, battery +

@@ -7,8 +7,7 @@
 Brushless frame for 3.5 inch propellers and the **rev A boards** (FC, ESC, GPS, Flow). One core, two versions: **outdoor** with
 GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
 
-> **Nothing has been printed, built or measured yet.** Strength and mass are calculated on the model. The frames called rev A and
-> rev B until 28 December (55 mm boards, commercial ESC) are outdated; this is the first frame for the new boards.
+> **Nothing has been printed, built or measured yet.** Strength and mass are calculated on the model.
 
 | Indoor, guard B (main) | Indoor, guard C (alternative) |
 |---|---|

@@ -1,5 +1,9 @@
 # Electronics cover A1
 
+> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../../../../00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md).
+> The boards called FC rev A, ESC 1S rev A and GPS rev A on this page are the old ones, in `90 - Archive` of ACwing_HW.
+> Mech A1 does **not** fit the rev A boards of today. Folder paths on this page start at `90 - Archive/Mech_A1/`.
+
 A translucent PLA canopy over the electronics stack, with the ACwing logo engraved in the roof. Fits ESC 1S rev A + FC rev A
 (indoor) or ESC 1S rev A + FC rev A + GPS rev A (GPS option), all boards **1.0 mm**. Redrawn on 2026-11-08 to follow the
 frame; since **2026-11-12** it has a flat roof with a 45° chamfer and prints roof-down without supports (the 45° line
