@@ -1,0 +1,10 @@
+partdown 2
+part "Foam plug for the barometer tube" {
+  bought
+  // Black open-cell foam, diameter 6, cut to 13 mm and pressed to 12.4 between the barometer of the FC and the UWB board
+  mass 0.03 g
+  color "#3f434a"
+  sketch post_plan on xy { post = circle(d: 5.7) }
+  post = extrude(post_plan, 12.4)
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

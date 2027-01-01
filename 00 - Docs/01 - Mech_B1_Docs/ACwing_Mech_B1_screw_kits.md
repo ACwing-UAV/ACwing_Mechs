@@ -7,8 +7,8 @@ Nothing has been printed or tested.
 
 | Kit | Contents | Used for |
 |---|---|---|
-| **K1**, M2 stainless A2, 800 pieces: [screwsandmore.de](https://www.screwsandmore.de/it/m2-viti-brugola-set-800-pezzi-din-912-a2/912-2-box-2202) | DIN 912 M2 x 4, 6, 8, 10, 12 (40 each), 200 nuts, 200 washers, 200 spring washers | arms, arch feet, motors, plug clamp, flow board, UWB option |
-| **K2**, M3 black nylon: [Adafruit 4685](https://www.adafruit.com/product/4685) | screws M3 x 4 (80), x 6 (80), x 10 (40), 120 nuts, female-female standoffs 6, 8, 10 (20 each) and 12 mm (10), some male-female | stack, GPS, guard |
+| **K1**, M2 stainless A2, 800 pieces: [screwsandmore.de](https://www.screwsandmore.de/it/m2-viti-brugola-set-800-pezzi-din-912-a2/912-2-box-2202) | DIN 912 M2 x 4, 6, 8, 10, 12 (40 each), 200 nuts, 200 washers, 200 spring washers | arms, arch feet, motors, plug clamp, flow board |
+| **K2**, M3 black nylon: [Adafruit 4685](https://www.adafruit.com/product/4685) | screws M3 x 4 (80), x 6 (80), x 10 (40), 120 nuts, female-female standoffs 6, 8, 10 (20 each) and 12 mm (10), male-female standoffs 6 (20) and 12 mm (10) | stack, GPS, guard, UWB option |
 
 The contents come from the shop pages: check them before paying. Buy apart: FC grommets, threadlocker that is safe on PETG and nylon, an
 M2 and an M3 tap.
@@ -17,8 +17,9 @@ M2 and an M3 tap.
 |---|---|---|---|
 | Nylon M3 x 10 / M3 x 6 / nut M3 | 16 / – / 4 | 16 / 4 / 4 | – |
 | Nylon standoff 12 mm / 8 mm | 4 / – | 4 / 4 | – |
-| Steel M2 x 6 / x 8 / x 10 / x 12 | 16 / 2 / 2 / 6 | 16 / 2 / 2 / 4 | – / 2 / – / – |
-| Steel nut M2 and washer | 8 | 6 | 2 |
+| Nylon standoff 12 mm, male-female | – | – | 4 |
+| Steel M2 x 6 / x 8 / x 10 / x 12 | 16 / 2 / 2 / 6 | 16 / 2 / 2 / 4 | – |
+| Steel nut M2 and washer | 8 | 6 | – |
 
 One kit of each covers one outdoor and one indoor drone: 32 of 40 M3 x 10. Buy a second K2 for spares.
 
@@ -35,7 +36,8 @@ One kit of each covers one outdoor and one indoor drone: 32 of 40 M3 x 10. Buy a
 | Left arch feet, M2 x 10 | 0.3 + 3.0 + 2.4 + 1.6 | 7.3 of 10 mm |
 | Right side with the plug clamp | M2 x 12 with the arch foot, M2 x 10 without | nut in the clamp |
 | Flow board, M2 x 8 | cover 4.8 + board 1.0 | 2.2 mm in the core |
-| UWB mount, M2 x 8 | 0.3 + 3.0 + 2.4 + 1.6 | 7.3 of 8 mm |
+| UWB level, male-female 12 mm, stud 6 mm | grommet and FC = 4.0 | 2.0 mm in the lower standoff |
+| UWB board and cover, M3 x 10 | cover leg 2.8 + board 1.0 = 3.8 | 6.2 mm in the upper standoff: check that the hole is that deep |
 
 The model has pockets of 6.4 mm for nylon heads and 5.8 mm for nylon hexagons. **Measure the real kit before printing.**
 

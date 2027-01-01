@@ -35,7 +35,7 @@ The macro:
 ## Electronics
 
 The board models are **not copied** into this repository (see the repository README). The macro reads them from
-ACwing_HW (`00 - Docs/<board>_Docs/<board>.step`):
+ACwing_HW (`90 - Archive/00 - Docs`; the flow board from `00 - Docs/03 - FLOW_Docs`):
 - in the system repository, the `hw/` submodule sits next to this one;
 - otherwise, clone ACwing_HW next to ACwing_Mechs or set `HW_DIR`.
 

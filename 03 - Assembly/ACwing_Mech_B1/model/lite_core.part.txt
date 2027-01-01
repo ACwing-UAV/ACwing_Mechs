@@ -39,8 +39,8 @@ part "Lite core: plate, bay and arm saddles in one" {
     // The battery leads leave the board straight to the right and go down behind the front web
     can_rings = repeat(circle(d: can_d + 2.8), at: cans)
     strip = rect(10, 38, center: [39, 0], corner: 2) + rect(6, 3.4, center: [31.7, 5.6])
-    // Tail: seat of the ELRS receiver outdoors; its two rear holes take the optional UWB mount indoors
-    tail = rect(16, 20.4, center: [0, -37.85], corner: 2.5) - rect(9, 8.5, center: [0, -38], corner: 1.5) - repeat(rect(2, 3.2, corner: 0.6), at: [[8, -38], [-8, -38]])
+    // Tail: seat of the ELRS receiver, next to its connector on the FC and away from antenna and battery leads
+    tail = rect(16, 17.5, center: [0, -36.4], corner: 2.5) - rect(9, 8.5, center: [0, -38], corner: 1.5) - repeat(rect(2, 3.2, corner: 0.6), at: [[8, -38], [-8, -38]])
     outline = centre + post_strips + lobes + tabs - mid_window - end_windows - side_window - mirror(side_window, across: y) + can_rings + strip + tail - repeat(circle(d: can_d), at: cans)
   }
   plate = extrude(plan, t, down: true)
@@ -130,7 +130,6 @@ part "Lite core: plate, bay and arm saddles in one" {
   // Nylon M3 in the stack, 9 mm from the FC compass; stainless M2 for arms and arch feet
   stack_holes = hole(plate.top, at: [[22.5, 22.5], [-22.5, 22.5], [-22.5, -22.5], [22.5, -22.5]], d: 3.2)
   bolts = hole(plate.top, at: [[47 * s, 47 * s], [-47 * s, 47 * s], [-47 * s, -47 * s], [47 * s, -47 * s]], d: 2.3)
-  uwb_holes = hole(plate.top, at: [[5, -45], [-5, -45]], d: 2.3)
   mast_holes = hole(plate.top, at: [[36.5, 15.75], [-36.5, 15.75], [-36.5, -15.75], [36.5, -15.75]], d: 2.3)
 
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
@@ -142,7 +141,6 @@ part "Lite core: plate, bay and arm saddles in one" {
   frame plug_seat = place(origin: [39, 0, -t], z: [0, 0, -1], x: [1, 0, 0])
   frame receiver_seat = place(origin: [0, -38, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame xt30_seat = place(origin: [40.9, -1.52, -t], z: [0, 0, -1], x: [0.76604444, 0.64278761, 0])
-  frame uwb_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // ESC underside 5.0 above the plate; 12 mm standoffs and the 1.5 mm grommet flange carry the FC
   frame esc_seat = place(origin: [0, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
   frame fc_seat = place(origin: [0, 0, 20.1], z: [0, 0, 1], x: [1, 0, 0])

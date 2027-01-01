@@ -72,7 +72,7 @@ a **print file** (STEP, STL or 3MF) with material, layer height and orientation.
 
 | Release | Contents | Fits | Docs |
 |---|---|---|---|
-| **Mech B1 rev A** (in design, **nothing printed or built yet**) | brushless 3.5 inch frame: outdoor with GPS arches, indoor with propeller guard B (or C); UWB mount as an option | the rev A boards: FC, ESC, GPS, Flow (ACwing_HW `368a190`) | [`00 - Docs/01 - Mech_B1_Docs`](00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md) · source [`03 - Assembly/ACwing_Mech_B1`](03%20-%20Assembly/ACwing_Mech_B1/README.md) |
+| **Mech B1 rev A** (in design, **nothing printed or built yet**) | brushless 3.5 inch frame: outdoor with GPS arches, indoor with propeller guard B (or C); UWB board in the stack as an option | the rev A boards: FC, ESC, GPS, Flow (ACwing_HW `368a190`) | [`00 - Docs/01 - Mech_B1_Docs`](00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md) · source [`03 - Assembly/ACwing_Mech_B1`](03%20-%20Assembly/ACwing_Mech_B1/README.md) |
 
 ```
 00 - Docs/01 - Mech_B1_Docs/       README (build pack), BoM (csv), screw plan, STEP/ (parts, drones), Renders/
