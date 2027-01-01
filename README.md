@@ -48,7 +48,7 @@ part that uses it.
 Rules for the mechanics, board by board: [`ACwing_revA_HANDOVER_MECH.md`](https://github.com/ACwing-UAV/ACwing_HW/blob/main/00%20-%20Docs/04%20-%20System_Docs/ACwing_revA_HANDOVER_MECH.md).
 
 When a part depends on a board revision, write it in the part README
-(for example "fits FC rev A, ACwing_HW commit `368a190`").
+(for example "fits FC rev A, ACwing_HW commit `d9e2c88`").
 
 ## Repository structure
 
@@ -72,7 +72,7 @@ a **print file** (STEP, STL or 3MF) with material, layer height and orientation.
 
 | Release | Contents | Fits | Docs |
 |---|---|---|---|
-| **Mech B1 rev A** (in design, **nothing printed or built yet**) | brushless 3.5 inch frame: outdoor with GPS arches, indoor with propeller guard B (or C); UWB board in the stack as an option | the rev A boards: FC, ESC, GPS, Flow (ACwing_HW `368a190`) | [`00 - Docs/01 - Mech_B1_Docs`](00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md) · source [`03 - Assembly/ACwing_Mech_B1`](03%20-%20Assembly/ACwing_Mech_B1/README.md) |
+| **Mech B1 rev A** (in design, **nothing printed or built yet**) | brushless 3.5 inch frame: outdoor with GPS arches, indoor with propeller guard B (or C); UWB board in the stack as an option | the rev A boards: FC, ESC, GPS, Flow (ACwing_HW `d9e2c88`) | [`00 - Docs/01 - Mech_B1_Docs`](00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md) · source [`03 - Assembly/ACwing_Mech_B1`](03%20-%20Assembly/ACwing_Mech_B1/README.md) |
 
 ```
 00 - Docs/01 - Mech_B1_Docs/       README (build pack), BoM (csv), screw plan, STEP/ (parts, drones), Renders/

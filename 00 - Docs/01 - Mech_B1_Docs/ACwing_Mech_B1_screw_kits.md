@@ -1,6 +1,6 @@
 # Mech B1 rev A: all screws from two kits
 
-State 2026-12-31, for Mech B1 rev A with the rev A boards.
+State 2027-01-01, for Mech B1 rev A with the rev A boards.
 Nothing has been printed or tested.
 
 ## 1. What to buy
@@ -28,8 +28,8 @@ One kit of each covers one outdoor and one indoor drone: 32 of 40 M3 x 10. Buy a
 | Joint | From the head | Thread or rest |
 |---|---|---|
 | Arm and stack foot, M3 x 10, from below | arm 3.0 + plate 2.4 + foot 1.6 = 7.0 | nut 2.3: ends at 9.3 of 10 mm |
-| ESC, M3 x 10, from below | foot 2.8 + ESC 1.6 = 4.4 | 5.6 mm in the 12 mm standoff |
-| FC and cover, M3 x 10, from above | cover leg, FC and lower grommet flange = 6.9 | 3.1 mm in the standoff; both together 8.7 of 12 mm |
+| ESC, M3 x 10, from below | foot 3.8 + ESC 1.6 = 5.4 | 4.6 mm in the 12 mm standoff |
+| FC and cover, M3 x 10, from above | cover leg, FC and lower grommet flange = 6.9 | 3.1 mm in the standoff; both together 7.7 of 12 mm |
 | GPS, M3 x 10 | cover 2.4 + board 1.0 = 3.4 | 6.6 mm in the arch, hole 8 mm |
 | Guard, M3 x 6 above and M3 x 10 below | guard 2.8 / arm lug 6.0 | 3.2 + 4.0 = 7.2 of the 8 mm standoff |
 | Outer arm, M2 x 12 | washer 0.3 + plate 2.4 + arm 6.5 + nut 1.6 | 10.8 of 12 mm |

@@ -1,6 +1,6 @@
 # ACwing Mech B1 rev A – build pack
 
-**Project:** ACwing · **Author:** Andrea Cirillo · **Date:** 2026-12-31 · **Overview:** [repository README](../../README.md)
+**Project:** ACwing · **Author:** Andrea Cirillo · **Date:** 2027-01-01 · **Overview:** [repository README](../../README.md)
 
 ![Mech B1 rev A outdoor](Renders/ACwing_Mech_B1_outdoor.webp)
 
@@ -31,10 +31,12 @@ GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
 2. Print one arm, both stack feet and the core. Pull test on one arm: section 5 of the screw plan. Only then print the rest.
 3. Thread the motor leads: into the opening on top of the arm, out at its side. Sleeve at both openings. Do not cut them yet.
 4. Put the four ESC screws into the stack feet from below, then screw arms, core and feet together.
-5. ESC on the feet, 12 mm standoffs on its screws. Motor leads through the comb. Cut them to 73 to 82 mm, solder. Solder battery leads and capacitor.
-6. XT30 into the clamp, clamp under the plate. Flow board and its cover below the floor.
-7. Grommets, FC, cables, cover. Then the arches with the GPS, or the guard.
-8. Propellers last, after the bench tests.
+5. Solder the **plus lead and the capacitor plus to the underside** of the ESC while the board is still free. Cover this joint and the two shunts beside it with
+   polyimide tape: the shunts carry battery voltage and get hot. Then the minus leads on the top.
+6. ESC on the feet, 12 mm standoffs on its screws. Motor leads through the comb. Cut them to 73 to 82 mm, solder.
+7. XT30 into the clamp, clamp under the plate. Flow board and its cover below the floor.
+8. Grommets, FC, cables, cover. Then the arches with the GPS, or the guard.
+9. Propellers last, after the bench tests.
 
 ## Battery and power cable
 
@@ -45,8 +47,9 @@ GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
 | Cable | Route | Length |
 |---|---|---|
 | Battery lead with XT30 | front end of the pack, round the right strap post, below the front right arm | **76 mm needed** |
-| XT30 to ESC | from the plug up behind the side strip | 23 / 25 mm, AWG16 |
-| Capacitor | beside the battery pads | 10 mm, at most 20 mm |
+| XT30 to ESC, plus | from the plug up to the **underside** of the ESC | 21 mm, AWG16 |
+| XT30 to ESC, minus | from the plug up behind the side strip to the **top** of the ESC | 25 mm, AWG16 |
+| Capacitor | below the battery pads | plus 6 mm, minus 11 mm, at most 20 mm |
 | Balance lead | plug tucked in front of the pack | – |
 
 - The plug points **40° to the front**. Pointing right it would need 88 mm of lead.
@@ -54,7 +57,9 @@ GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
   the pack, one wire at a time, or use a short XT30 extension.
 ![Power cables on the complete drone](Renders/ACwing_Mech_B1_power_cables.webp)
 
-- Magnetic field of these cables at the GPS compass: about 3 µT at 34 A. Compare the heading at rest and at full throttle, propellers off.
+- **Tie plus and minus together right outside the board.** AWG14 at most: a thicker plus lead touches the capacitor.
+- Free space below the ESC: 3.8 mm between shunts and plate, 2.3 mm between shunts and capacitor. Keep both open, nothing may touch the shunts.
+- Magnetic field of these cables at the GPS compass: about 2 µT at 34 A (calculated). Compare the heading at rest and at full throttle, propellers off.
 
 ## Motor leads
 
@@ -90,9 +95,9 @@ boards. Nothing on the frame changes.
 | Version | Take-off |
 |---|---|
 | Outdoor | 245 g |
-| Indoor, guard B | 247 g |
-| Indoor, guard C | 250 g |
-| Indoor, guard B, with the UWB option | **256 g** |
+| Indoor, guard B | **250 g** |
+| Indoor, guard C | 251 g |
+| Indoor, guard B, with the UWB option | **259 g** |
 
 The spread is about 8 g. **250 g is not secured in any version and is exceeded with UWB.** Weigh the parts and correct the parts list.
 
@@ -104,12 +109,16 @@ Goal 1.5 for a typical print and a short load.
 |---|---|
 | Arm: 20 N sideways at the motor / at the tip / 20 N up / 25 N on the leg | 1.54 / 1.85 / 1.66 / 2.5 (rough) |
 | Core: flat landing / landing on one corner / 40 N on the plug / strap | 1.94 / 1.61 / 2.53 / 2.45 |
-| Plug clamp 40 N / stack foot / snap bar | 2.37 / 2.38 / 1.80 |
+| Plug clamp 40 N / stack foot / snap bar | 2.37 / 2.29 / 1.80 |
 | GPS arches, 15 N sideways / fore-aft | 6.5 / 2.0 |
-| Guard B, 20 N: side / corner / **weakest place** | 1.93 / 1.85 / **1.42** |
-| Guard C, 20 N: outermost point / corner / **weakest place** | 1.60 / 1.55 / **1.41** |
+| Guard B, 20 N: side / corner / **weakest place** | 1.93 / 2.13 / **1.63** |
+| Guard B, 20 N, middle of the front: strength / **buckling** | 2.15 / **1.44** |
+| Guard C, 20 N: outermost point / corner / **weakest place** | 1.65 / 1.55 / **1.41** |
 
-- Both guards miss the goal by about 6 % between two supports. They bend by less than the 6 mm to the blades.
+- Guard C misses the goal by 6 % between two supports, guard B by 4 % against buckling in the middle of the front. Both bend by less than the 6 mm to the blades.
+- **Correction of 2027-01-01:** the earlier value 1.42 of guard B came from a calculation that had not been solved to the end; the finished one gave 1.14. The
+  guard now has wider pillars behind the corner spokes and a small flare on its foot (+2.3 g). Do not print the STEP file of 2026-12-31.
+- With a bad print (layers that bond poorly) these guards can break at about 60 % of 20 N.
 - 20 N is about a direct hit at 0.5 m/s: the guards are bumpers for slow contacts, **not crash or finger protection**.
 - Not covered: nylon screws, vibration, fatigue, heat.
 
@@ -117,7 +126,7 @@ Goal 1.5 for a typical print and a short load.
 
 ## Open
 
-1. Measure: battery lead, XT30, capacitor, nylon heads and nuts, gap beside the FC-ESC plug (0.7 mm on the model).
+1. Measure: battery lead, XT30, capacitor, nylon heads and nuts, gap beside the FC-ESC plug (0.75 mm on the model).
 2. Pull test of one arm, 30 N test of the plug clamp, tap test of the FC grommets (at most 0.8 N/mm per corner).
 3. Propeller on the F1404: hub and screw pattern are not confirmed.
 4. UWB board: to be designed by the electronics.

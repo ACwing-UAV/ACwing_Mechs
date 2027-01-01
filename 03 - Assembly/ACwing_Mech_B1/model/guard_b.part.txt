@@ -15,7 +15,8 @@ part "Guard B, board rim" {
   band = extrude(band_plan, top)
   // Foot hoop and flared rim: the rim meets a wall first
   sketch foot_plan on xy { foot = rect(2 * half + 2 * wall + 2 * lip, 2 * half + 2 * wall + 2 * lip, corner: gap_r + wall + lip) - rect(2 * half + 1, 2 * half + 1, corner: gap_r + 0.5) }
-  foot = extrude(foot_plan, 0.8)
+  foot = extrude(foot_plan, 1.4)
+  foot_flare = chamfer(edges(foot.end, foot.sides, convex), 0.6)
   sketch rim_plan on xy(top - 0.8 - lip) { rim = rect(2 * half + 2 * wall + 2 * lip, 2 * half + 2 * wall + 2 * lip, corner: gap_r + wall + lip) - rect(2 * half + 1, 2 * half + 1, corner: gap_r + 0.5) }
   rim = extrude(rim_plan, lip + 0.8)
   flare = chamfer(edges(rim.start, rim.sides, convex), lip)
@@ -27,10 +28,11 @@ part "Guard B, board rim" {
   rails = extrude(rail_plan, top)
   sketch chevron_plan on xy { chevrons = stroke([[-9.600, 100.857], [0.000, 111.057], [9.600, 100.857]], width: 1.26) + stroke([[-5.600, 100.857], [0.000, 106.657], [5.600, 100.857]], width: 1.26) + stroke([[-9.600, -111.057], [0.000, -100.857], [9.600, -111.057]], width: 1.26) + stroke([[-5.600, -111.057], [0.000, -105.457], [5.600, -111.057]], width: 1.26) + stroke([[100.857, -2.800], [105.857, 2.600], [111.157, -2.800]], width: 0.84) + stroke([[100.857, -7.200], [105.857, -1.800], [111.157, -7.200]], width: 0.84) + stroke([[-100.857, -2.800], [-105.857, 2.600], [-111.157, -2.800]], width: 0.84) + stroke([[-100.857, -7.200], [-105.857, -1.800], [-111.157, -7.200]], width: 0.84) }
   chevrons = extrude(chevron_plan, top)
-  // Rings, as the vias of the boards, where spokes and girders meet; pillars behind the corner spokes
+  // Rings, as the vias of the boards, where spokes and girders meet; pillars behind the corner spokes.
+  // why: 15 mm wide, because the thin band bends at their edges when a wall pushes on the rim between two supports
   sketch via_plan on xy { vias = circle(d: 5.8, center: [26.000, 100.857]) + circle(d: 5.8, center: [-26.000, 100.857]) + circle(d: 5.8, center: [100.857, -26.000]) + circle(d: 5.8, center: [100.857, 26.000]) + circle(d: 5.8, center: [-26.000, -100.857]) + circle(d: 5.8, center: [26.000, -100.857]) + circle(d: 5.8, center: [-100.857, 26.000]) + circle(d: 5.8, center: [-100.857, -26.000]) - (circle(d: 2.4, center: [26.000, 100.857]) + circle(d: 2.4, center: [-26.000, 100.857]) + circle(d: 2.4, center: [100.857, -26.000]) + circle(d: 2.4, center: [100.857, 26.000]) + circle(d: 2.4, center: [-26.000, -100.857]) + circle(d: 2.4, center: [26.000, -100.857]) + circle(d: 2.4, center: [-100.857, 26.000]) + circle(d: 2.4, center: [-100.857, -26.000])) }
   vias = extrude(via_plan, top)
-  sketch pillar_plan on xy { pillars = stroke([[108.005, 77.763], [110.543, 78.687]], width: 7.5) + stroke([[77.763, 108.005], [78.687, 110.543]], width: 7.5) + stroke([[77.763, -108.005], [78.687, -110.543]], width: 7.5) + stroke([[108.005, -77.763], [110.543, -78.687]], width: 7.5) + stroke([[-108.005, -77.763], [-110.543, -78.687]], width: 7.5) + stroke([[-77.763, -108.005], [-78.687, -110.543]], width: 7.5) + stroke([[-77.763, 108.005], [-78.687, 110.543]], width: 7.5) + stroke([[-108.005, 77.763], [-110.543, 78.687]], width: 7.5) }
+  sketch pillar_plan on xy { pillars = stroke([[108.005, 77.763], [110.543, 78.687]], width: 15) + stroke([[77.763, 108.005], [78.687, 110.543]], width: 15) + stroke([[77.763, -108.005], [78.687, -110.543]], width: 15) + stroke([[108.005, -77.763], [110.543, -78.687]], width: 15) + stroke([[-108.005, -77.763], [-110.543, -78.687]], width: 15) + stroke([[-77.763, -108.005], [-78.687, -110.543]], width: 15) + stroke([[-77.763, 108.005], [-78.687, 110.543]], width: 15) + stroke([[-108.005, 77.763], [-110.543, 78.687]], width: 15) }
   pillars = extrude(pillar_plan, top)
   // Screw pads: M3 x 6 nylon screws from above into the 8 mm standoffs
   sketch pad_plan on xy { pads = circle(d: 9.2, center: [70.711, 70.711]) + circle(d: 9.2, center: [70.711, -70.711]) + circle(d: 9.2, center: [-70.711, 70.711]) + circle(d: 9.2, center: [-70.711, -70.711]) }

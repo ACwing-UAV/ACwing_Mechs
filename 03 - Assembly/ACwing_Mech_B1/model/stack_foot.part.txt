@@ -6,7 +6,7 @@ part "Stack foot, front with cable hook" {
   or made by print(walls: 4, infill: 60), material "PC"
   // why: ASA or PC, because the ESC next to it reaches 71 to 85 C and PETG goes soft near 75 C.
   // Carries the 30.5 mm hole pattern of the boards on the 45 mm screws that also hold the arms. One in front, one behind
-  param esc_z: length = 5 in 5..8 "ESC underside above the plate"
+  param esc_z: length = 6 in 6..8 "ESC underside above the plate: room for the BAT+ lead below the board"
   param pad_t: length = 1.6 in 1.4..2.4 "Floor under the nut"
   param hex_af: length = 5.8 in 5.5..6.2 "Nut pocket, 0.3 wider than the nylon M3 nut measured"
   param head_d: length = 6.4 in 5.8..6.8 "Head pocket, 0.3 wider than the nylon M3 head measured"
