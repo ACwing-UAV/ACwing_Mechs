@@ -1,8 +1,8 @@
 # Battery + flow trays A1 (rev M)
 
-> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../../00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md).
+> **ARCHIVED: Mech A1 is no longer developed.** The current frame is [Mech B1](../../../../00%20-%20Docs/01%20-%20Mech_B1_Docs/README.md).
 > The boards called FC rev A, ESC 1S rev A and GPS rev A on this page are the old ones, in `90 - Archive` of ACwing_HW.
-> Mech A1 does **not** fit the rev A boards of today.
+> Mech A1 does **not** fit the rev A boards of today. Folder paths on this page start at `90 - Archive/Mech_A1/`.
 
 Screw-on trays (PETG) that carry the battery **and** house the Flow rev A board (rev M, 2026-11-15: they replace the
 A1 trays and the flow board cover). Source meshes in the assembly position.

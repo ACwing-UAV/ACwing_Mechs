@@ -23,4 +23,4 @@ __pycache__/
 *.pyc
 
 # FreeCAD assembly documents saved by the macros (SAVE_FCSTD): large, regenerate them
-00 - Docs/*/CAD/
+**/00 - Docs/*/CAD/

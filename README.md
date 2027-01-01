@@ -53,13 +53,12 @@ When a part depends on a board revision, write it in the part README
 ## Repository structure
 
 Same convention as the other ACwing repositories: numbered top-level folders,
-one folder per part family, `ACwing_<part>_<rev>` file names.
+one subfolder per release, `ACwing_<part>_<rev>` file names.
 
 ```
 00 - Docs/            per release: print-ready files, BoM, print settings, renders, handoff notes, assembly instructions
-01 - Frame/           frames, print meshes (today only the archived Frame_A1)
-02 - Mounts/          mounts, battery trays, covers (today only for the archived Mech A1)
 03 - Assembly/        native source of the model, one subfolder per release
+90 - Archive/         frames that are no longer developed (Mech A1), do not use
 ```
 
 The printed parts of Mech B1 are STEP files in `00 - Docs/01 - Mech_B1_Docs/STEP/Parts/`; the parts list gives material, orientation and
@@ -82,9 +81,8 @@ a **print file** (STEP, STL or 3MF) with material, layer height and orientation.
 
 ### Archive
 
-**Mech A1**, the 1S drone with brushed motors, is **no longer developed** and does not fit the boards of today. Its files stay
-for reference: start at [`00 - Docs/00 - Mech_A1_Docs`](00%20-%20Docs/00%20-%20Mech_A1_Docs/README.md). They are also in
-`01 - Frame/Frame_A1`, in all folders of `02 - Mounts` and in `03 - Assembly/ACwing_Mech_A1`.
+**Mech A1**, the 1S drone with brushed motors, is **no longer developed** and does not fit the boards of today. All its files are in
+[`90 - Archive`](90%20-%20Archive/README.md).
 
 ## Large files (Git LFS)
 
