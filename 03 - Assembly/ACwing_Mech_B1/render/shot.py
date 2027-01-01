@@ -111,7 +111,7 @@ def nut(x, y, z, af, h, mat): at = T(x, y, z, .2); prism(hexa(af / 1.732), 0, h,
 files = {b['file'] for b in D['bodies']}; PL = -12.6; DECK = 13. if 'uwb.part' in files else 0.; C = 60.4576; q = (1, -1)
 for sx in q:
     for sy in q:
-        cap2(33.234 * sx, 33.234 * sy, PL); nut(22.5 * sx, 22.5 * sy, PL + 1.6, 5.5, 2.3, NYLON); cap3(15.25 * sx, 15.25 * sy, PL + 20.1 + 5.4 + DECK)
+        cap2(33.234 * sx, 33.234 * sy, PL); nut(22.5 * sx, 22.5 * sy, PL + 1.6, 5.5, 2.3, NYLON); cap3(15.25 * sx, 15.25 * sy, PL + 21.1 + 5.4 + DECK)
         if 'gps.part' in files: cap3(15.25 * sx, 15.25 * sy, PL + 66 + 2.5); cap2(36.5 * sx, 15.75 * sy, PL + 3)
         elif sx > 0: cap2(36.5, 15.75 * sy, PL)
         if any(f.startswith('guard') for f in files): cap3(70.711 * sx, 70.711 * sy, PL - 2.4 + 8 + 2.8); cap3(70.711 * sx, 70.711 * sy, PL - 2.4 - 6, True)

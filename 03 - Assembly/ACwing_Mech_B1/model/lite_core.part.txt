@@ -141,10 +141,10 @@ part "Lite core: plate, bay and arm saddles in one" {
   frame plug_seat = place(origin: [39, 0, -t], z: [0, 0, -1], x: [1, 0, 0])
   frame receiver_seat = place(origin: [0, -38, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame xt30_seat = place(origin: [40.9, -1.52, -t], z: [0, 0, -1], x: [0.76604444, 0.64278761, 0])
-  // ESC underside 5.0 above the plate; 12 mm standoffs and the 1.5 mm grommet flange carry the FC
-  frame esc_seat = place(origin: [0, 0, 5], z: [0, 0, 1], x: [1, 0, 0])
-  frame fc_seat = place(origin: [0, 0, 20.1], z: [0, 0, 1], x: [1, 0, 0])
-  frame spacer_seats = spin(place(origin: [15.25, 15.25, 6.6], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  // ESC underside 6.0 above the plate; 12 mm standoffs and the 1.5 mm grommet flange carry the FC
+  frame esc_seat = place(origin: [0, 0, 6], z: [0, 0, 1], x: [1, 0, 0])
+  frame fc_seat = place(origin: [0, 0, 21.1], z: [0, 0, 1], x: [1, 0, 0])
+  frame spacer_seats = spin(place(origin: [15.25, 15.25, 7.6], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
   frame can_seats = place(origin: [23.3, -6.2, 1.5], z: [0, 0, 1], x: [1, 0, 0])
   frame can_seat_b = place(origin: [23.3, 5.6, 1.5], z: [0, 0, 1], x: [1, 0, 0])
   frame pack_seat = place(origin: [0, 0, -zp], z: [0, 0, 1], x: [1, 0, 0])

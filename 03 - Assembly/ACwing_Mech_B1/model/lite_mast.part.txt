@@ -35,6 +35,9 @@ part "Lite GPS arch" {
   // Two pairs of ribs on the right leg hold the GPS cable
   sketch clip_side on xz { clips = rect(0.9, 7, center: [28.3, 36]) + rect(0.9, 7, center: [31.5, 34.5]) + rect(0.9, 6, center: [26.2, 47.5], turn: 13 deg) + rect(0.9, 6, center: [29.8, 47], turn: 13 deg) }
   clips = extrude(clip_side, 7.8, from: -y0 - 7.8)
+  // Recess beside the plug of the FC cable, which stands 0.85 mm further forward since 2027-01-01. Only here: the screws of the GPS need the full width above
+  sketch recess_side on xz { recess = rect(7, 5.6, center: [30.6, 9.2]) }
+  recess = cut(recess_side, from: -y0 - 0.9, depth: 0.9)
   frame deck = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
   gps_pilots = hole(deck, at: [[15.25, 15.25], [-15.25, 15.25]], d: 2.6, depth: 8)
   sketch foot_hole_plan on xy(3.2) { holes = repeat(circle(d: 2.3), at: [[36.5, 15.75], [-36.5, 15.75]]) }

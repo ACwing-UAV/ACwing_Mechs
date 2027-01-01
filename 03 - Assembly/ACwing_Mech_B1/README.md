@@ -6,7 +6,7 @@
 | `render/` | scripts of the photorealistic pictures (Blender as a Python module) |
 
 `main.asm.txt` shows everything side by side. `outdoor.asm.txt`, `indoor.asm.txt` (guard B), `indoor_c.asm.txt` (guard C) and `indoor_uwb.asm.txt` are the drones.
-The boards are boxes of the real part sizes, taken from the STEP files of ACwing_HW at commit `368a190`.
+The boards are boxes of the real part sizes, taken from the STEP files of ACwing_HW at commit `d9e2c88`.
 
 ## Pictures
 
