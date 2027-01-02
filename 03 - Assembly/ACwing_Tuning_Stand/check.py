@@ -111,6 +111,10 @@ check(common(w, hubs[0]) + common(w, c) < 0.5, "wedge fits")
 check(common(deeper, hubs[0]) > 0.5 and common(bd.Pos(0, -0.3, 0) * deeper, c) < 0.5, "wedge driven in: presses on the boss, towards the drone")
 check(common(hubs[0], c) < 0.01, "hub and cradle share nothing")
 
+cable = [bd.Rot(0, 0, 90) * x for x in leaves(drone) if "XT30" in (x.label or "")]
+gap = min(x.distance_to(q) for x in cable for q in cradles)
+check(gap > 1.5, f"pitch: battery cable to the cradle: {gap:.1f} mm")
+
 # turning propellers: whole discs, 1 mm larger than the propeller, tilted up to the stops
 discs = [bd.Pos(x, y, 2.5) * bd.Cylinder(44.45 + 1, 7) for x in (-60.5, 60.5) for y in (-60.5, 60.5)]
 for a in (-25, -15, 0, 15, 25):

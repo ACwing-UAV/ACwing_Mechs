@@ -18,17 +18,59 @@ The stand lets the drone turn about one axis and holds all the others. It is for
 |---|---|---|---|
 | `stand_hinge_test` | 1, **print first** | 82 × 82 × 20 | as exported |
 | `stand_post` | 2 | 118 × 241 × 31 | as exported, outer face on the bed |
-| `stand_cradle` | 2 | 100 × 79 × 26 | as exported, flat face on the bed |
+| `stand_cradle` | 2 | 98 × 78 × 26 | as exported, flat face on the bed |
 | `stand_base` | 2 | 132 × 151 × 14 | as exported |
 | `stand_foot_wedge` | 4 | 22 × 5 × 16 | as exported |
 | `stand_bar_wedge` | 2 | 34 × 6 × 4 | as exported |
 | `stand_lock_key` | 2 | 14 × 14 × 16 | head on the bed |
 
-14 pieces of 6 kinds, plus the test. The bed must be at least 250 mm long in one direction.
-PETG, 0.4 mm nozzle, layers of 0.2 mm, 4 walls, 25 % infill, no supports. The longest bridge is 14.4 mm, in the socket of the cradle.
+14 pieces of 6 kinds, plus the test. All corners that carry load run into each other with a radius: ring and legs are one outline, the cradle climbs in one curve from
+the bar to the jaws, and the strips have a 1.2 mm radius at their ends, where they would tear first.
 
-**The strips of the hinge are one line wide (0.45 mm).** Look at the preview of the slicer: both strips must be there, as one line without gaps. If they are missing, turn on
-the detection of thin walls or the variable line width (Arachne). Do not scale the part.
+![Cradle half](Renders/cradle.webp)
+
+### Bambu Lab A1, 0.4 mm nozzle
+
+**[`ACwing_Tuning_Stand_A1.3mf`](ACwing_Tuning_Stand_A1.3mf)** is a ready project for Bambu Studio: open it with File → Open Project, slice and print plate by plate.
+
+| Plate | Parts |
+|---|---|
+| **1** | hinge test: **print it first**, go on only if it is good |
+| 2, 3 | one post each |
+| 4 | both cradle halves, all wedges and keys |
+| 5, 6 | one base half each |
+
+The project was made and sliced with OrcaSlicer 2.3.1, which writes the format of Bambu Studio; it has **not been opened in Bambu Studio itself**. If Bambu Studio says that it loads only the geometry,
+or shows other values, set these by hand:
+
+| Setting in Bambu Studio | Value |
+|---|---|
+| Process | 0.20 mm Strength |
+| **Quality → Wall generator** | **Arachne** (the preset has Classic) |
+| Wall loops | 4 |
+| Sparse infill | 25 % |
+| Support | off |
+| Brim | no brim: it would fill the gap between hub and ring |
+| Plate | Textured PEI |
+| Filament | PETG, dry |
+
+**Arachne is not a matter of taste.** The strips of the hinge are one line wide (0.45 mm). Sliced with the A1 profiles of OrcaSlicer 2.3.1:
+
+| Wall generator | Strips in the G-code |
+|---|---|
+| Classic | the **first layer is missing**, so they start in the air; then partly two lines on top of each other |
+| Arachne | one line in every layer, interrupted only where the strips cross, as designed |
+
+Look at the preview in Bambu Studio before you print: layer 1 must show both strips. Do not scale the part. If a strip comes off the bed in the test, clean the plate first; do not use a brim inside the ring.
+
+| | Time, each | PETG, each |
+|---|---|---|
+| Post | 4 h 00 min | 96 g |
+| Cradle half | 1 h 25 min | 30 g |
+| Base half | 2 h 25 min | 59 g |
+| Hinge test | 1 h 35 min | 34 g |
+
+About 16 hours and 370 g for the stand, without the wedges and keys. Estimates of the slicer. Every part fits the 256 × 256 mm plate; the post takes 241 mm of it.
 
 ## How the hinge works
 
@@ -59,8 +101,8 @@ firmware a friction of 1 mN m makes the measured gain wrong by 21 %, and nothing
 1. **Load.** Motors off: pull the drone upwards with about 10 N (1 kg on a luggage scale). Nothing may crack or come loose.
 2. **Free swing.** Keys out, battery not plugged in. Turn the drone by 10° and let go. It must swing several times, evenly to both sides. A swing that dies within one or two turns means that something rubs: cables, strips or stops.
 3. **Period.** Time ten swings. Expected: about 0.9 s each outdoor, about 0.75 s indoor.
-4. **Spring.** Each cradle has two slots for a 1 euro coin (7.5 g, 34 mm from the axis). One coin gives 2.5 mN m: about 5° outdoor, 3° indoor. Torque divided by angle is the stiffness,
-   and with the period it gives the inertia: `J = K (T / 2π)²`. It includes the hubs and cradles (0.76e-4). This is the only measurement of the inertia of the real drone without flying. Take the coin out afterwards.
+4. **Spring.** Each cradle has two slots for a 1 euro coin (7.5 g, 26 mm from the axis). One coin gives 1.9 mN m: about 4° outdoor, 2° indoor. Torque divided by angle is the stiffness,
+   and with the period it gives the inertia: `J = K (T / 2π)²`. It includes the hubs and cradles (0.81e-4). This is the only measurement of the inertia of the real drone without flying. Take the coin out afterwards.
 
 ## Safety
 
@@ -74,14 +116,14 @@ firmware a friction of 1 mN m makes the measured gain wrong by 21 %, and nothing
 | | Outdoor | Indoor, guard B |
 |---|---|---|
 | Inertia of the drone, roll, from the model (no battery cable, no screws) | 4.3e-4 kg m² | 5.9e-4 kg m² |
-| Inertia added by hubs and cradles | 0.76e-4 kg m² (+18 %) | 0.76e-4 kg m² (+13 %) |
-| Spring of the four strips | 21 mN m/rad (17 to 26 for strips of 0.42 to 0.48 mm) | same |
-| Spring with gravity (axis at z = −9) | about 27 mN m/rad | about 48 mN m/rad |
+| Inertia added by hubs and cradles | 0.81e-4 kg m² (+19 %) | 0.81e-4 kg m² (+14 %) |
+| Spring of the four strips | 22 mN m/rad (18 to 27 for strips of 0.42 to 0.48 mm) | same |
+| Spring with gravity (axis at z = −9) | about 28 mN m/rad | about 49 mN m/rad |
 | Error of the measured gain from this spring, 95 % of 30 simulated drones | about 9 % | about 12 % |
 
 The spring makes the measured gain of the drone come out high, so the calculated PID gains come out a little low: the harmless direction. The added inertia must be removed by calculation, otherwise
-the gains would be 13 to 18 % too high for the free drone.
-Propeller tips stay 16 mm away from the posts at every angle. Strain in the strips at the stop: 0.26 %.
+the gains would be 14 to 19 % too high for the free drone.
+The battery cable passes 3 mm from the cradle when pitch is free. Propeller tips stay 16 mm away from the posts at every angle. Strain in the strips at the stop: 0.26 %.
 
 ## What the stand cannot tell
 
