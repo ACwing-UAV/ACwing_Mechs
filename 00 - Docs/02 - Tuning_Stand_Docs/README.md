@@ -31,6 +31,18 @@ the bar to the jaws, and the strips have a 1.2 mm radius at their ends, where th
 
 ### Bambu Lab A1, 0.4 mm nozzle
 
+**[`ACwing_Tuning_Stand_A1.3mf`](ACwing_Tuning_Stand_A1.3mf)** is a ready project for Bambu Studio: open it with File → Open Project, slice and print plate by plate.
+
+| Plate | Parts |
+|---|---|
+| **1** | hinge test: **print it first**, go on only if it is good |
+| 2, 3 | one post each |
+| 4 | both cradle halves, all wedges and keys |
+| 5, 6 | one base half each |
+
+The project was made and sliced with OrcaSlicer 2.3.1, which writes the format of Bambu Studio; it has **not been opened in Bambu Studio itself**. If Bambu Studio says that it loads only the geometry,
+or shows other values, set these by hand:
+
 | Setting in Bambu Studio | Value |
 |---|---|
 | Process | 0.20 mm Strength |
@@ -38,6 +50,8 @@ the bar to the jaws, and the strips have a 1.2 mm radius at their ends, where th
 | Wall loops | 4 |
 | Sparse infill | 25 % |
 | Support | off |
+| Brim | no brim: it would fill the gap between hub and ring |
+| Plate | Textured PEI |
 | Filament | PETG, dry |
 
 **Arachne is not a matter of taste.** The strips of the hinge are one line wide (0.45 mm). Sliced with the A1 profiles of OrcaSlicer 2.3.1:
