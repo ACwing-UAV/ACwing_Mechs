@@ -16,6 +16,9 @@ On Amazon.it, chosen on 2027-01-02. Contents come from the product pages as a se
 | [Polyimide tape 10 mm](https://www.amazon.it/dp/B0F3X5ZZ9Q) | - | underside of the ESC |
 | [Vibra-Tite VC-3](https://www.amazon.it/dp/B008D6GHY6) | - | threadlocker. The maker names PE and PP, not PETG or nylon: try it on scrap first |
 
+**Propeller screws:** two M2 x 7 for each propeller, 8 for each drone. They often come with the motors; if not, buy them apart, the M2 set has no 7 mm. M2 x 6 holds
+by 1.3 mm only, M2 x 8 may reach the winding. Propeller: HQProp T3.5x2x3 with 1.5 mm shaft (T-mount), it fits the F1404.
+
 **No taps.** The two M2 steel screws of the flow board form their own thread in the PETG. For the four nylon screws of the GPS turn any steel M3 screw of
 10 mm or more into the hole first and take it out again. Printed threads are no help at this size: the pitch of M3 is 0.5 mm, two or three layers.
 

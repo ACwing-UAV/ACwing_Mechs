@@ -103,10 +103,10 @@ boards. Nothing on the frame changes.
 
 | Version | Take-off |
 |---|---|
-| Outdoor | 245 g |
-| Indoor, guard B | **250 g** |
-| Indoor, guard C | 251 g |
-| Indoor, guard B, with the UWB option | **259 g** |
+| Outdoor | 246 g |
+| Indoor, guard B | **251 g** |
+| Indoor, guard C | 252 g |
+| Indoor, guard B, with the UWB option | **260 g** |
 
 The spread is about 8 g. **250 g is not secured in any version and is exceeded with UWB.** Weigh the parts and correct the parts list.
 
@@ -137,7 +137,7 @@ Goal 1.5 for a typical print and a short load.
 
 1. Measure: battery lead, XT30, capacitor, nylon heads and nuts, gap beside the FC-ESC plug (0.75 mm on the model).
 2. Pull test of one arm, 30 N test of the plug clamp, tap test of the FC grommets (at most 0.8 N/mm per corner).
-3. Propeller on the F1404: hub and screw pattern are not confirmed.
+3. Propeller screws M2 x 7: in the motor bag? Turn the motor by hand after mounting, it must not scrape.
 4. UWB board: to be designed by the electronics.
 
 **About the pictures:** path-traced with Blender from the 3D model. Mask, copper and legend of the boards come from the Gerber files that are ordered (ACwing_HW `8a38cac`),
