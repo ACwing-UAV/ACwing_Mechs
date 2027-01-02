@@ -32,6 +32,9 @@ assembly "ACwing Mech B1 rev A, indoor, guard B" {
   joint standoff_j = fixed(core.spacer_seats, standoffs.bottom)
   use grommets = part("grommet.part", copies: 4)
   joint grommet_j = fixed(standoffs.top, grommets.bottom)
+  // Spacer rings fill the groove of the grommets, 1.5 mm wide, above the 1.0 mm board
+  use fc_rings = part("fc_ring.part", copies: 4)
+  joint fc_ring_j = fixed(grommets.groove_top, fc_rings.top, same_way: true)
   use fc = part("fc.part")
   joint fc_j = fixed(core.fc_seat, fc.bottom)
   use fc_cover = part("fc_cover.part")

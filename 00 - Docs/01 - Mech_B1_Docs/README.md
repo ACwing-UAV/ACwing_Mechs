@@ -1,6 +1,6 @@
 # ACwing Mech B1 rev A – build pack
 
-**Project:** ACwing · **Author:** Andrea Cirillo · **Date:** 2027-01-01 · **Overview:** [repository README](../../README.md)
+**Project:** ACwing · **Author:** Andrea Cirillo · **Date:** 2027-01-02 · **Overview:** [repository README](../../README.md)
 
 ![Mech B1 rev A outdoor](Renders/ACwing_Mech_B1_outdoor.webp)
 
@@ -18,8 +18,8 @@ GPS on two arches, **indoor** with a propeller guard and Bluetooth only.
 | Path | What |
 |---|---|
 | [`ACwing_Mech_B1_BoM.csv`](ACwing_Mech_B1_BoM.csv) | parts list with quantities outdoor, indoor and for the UWB option, masses, print settings |
-| [`ACwing_Mech_B1_screw_kits.md`](ACwing_Mech_B1_screw_kits.md) | every screw from two kits, with the check of the lengths |
-| `STEP/Parts/` | the 15 printed parts, one of them only for the UWB option. Bambu Studio opens STEP files directly: turn each part as the parts list says |
+| [`ACwing_Mech_B1_screw_kits.md`](ACwing_Mech_B1_screw_kits.md) | shopping list, every screw with the check of its length |
+| `STEP/Parts/` | the 16 printed parts, one of them only for the UWB option. Bambu Studio opens STEP files directly: turn each part as the parts list says |
 | `STEP/` | the complete drone, outdoor and indoor with guard B. Boards, motors and propellers are simple envelopes |
 | `Renders/` | pictures of this page |
 | [`03 - Assembly/ACwing_Mech_B1`](../../03%20-%20Assembly/ACwing_Mech_B1/README.md) | source of the model and of the pictures |
@@ -35,7 +35,7 @@ All four boards have black solder mask, white legend and the finish OSP (ACwing_
 
 ## Build order
 
-1. Buy the two kits, the battery and the XT30. **Measure** nylon heads (model: 6.0 mm or less), nuts and standoffs (5.5 mm), the XT30 body and
+1. Buy the screws ([list](ACwing_Mech_B1_screw_kits.md)), the battery and the XT30. **Measure** nylon heads (6.0 mm or less), nuts and standoffs (5.9 mm or less), the groove of the grommets (1.5 mm), the XT30 body and
    **the free length of the battery lead**.
 2. Print one arm, both stack feet and the core. Pull test on one arm: section 5 of the screw plan. Only then print the rest.
 3. Thread the motor leads: into the opening on top of the arm, out at its side. Sleeve at both openings. Do not cut them yet.
@@ -44,7 +44,7 @@ All four boards have black solder mask, white legend and the finish OSP (ACwing_
    polyimide tape: the shunts carry battery voltage and get hot. Then the minus leads on the top.
 6. ESC on the feet, 12 mm standoffs on its screws. Motor leads through the comb. Cut them to 73 to 82 mm, solder.
 7. XT30 into the clamp, clamp under the plate. Flow board and its cover below the floor.
-8. Grommets, FC, cables, cover. Then the arches with the GPS, or the guard.
+8. Grommets with their spacer rings into the FC, then FC, cables, cover. Then the arches with the GPS, or the guard.
 9. Propellers last, after the bench tests.
 
 ## Battery and power cable
@@ -88,13 +88,13 @@ boards. Nothing on the frame changes.
 
 1. Take off the cover. Its four screws come out of the 12 mm standoffs.
 2. Foam plug into the barometer tube, tube onto the barometer of the FC, at the left edge behind the Bluetooth module.
-3. Four male-female standoffs through the upper grommets and the FC into the lower standoffs.
+3. Cut the heads off four nylon M3 x 10 and screw each 2.7 mm into a 12 mm standoff. Put them through grommets and FC into the lower standoffs.
 4. UWB board on top, antenna to the front. Cable from AUX (J6) straight up to the same connector of the UWB board.
 5. The same cover and the same four screws on the UWB board.
 
 - **The UWB board does not exist yet.** The one on the picture is a proposal to the electronics: [envelope as STEP](STEP/ACwing_Mech_B1_option_UWB_board_envelope.step).
 - The drone is 13 mm taller and about 9 g heavier. The FC stays free on its grommets: the studs pass through them, the new level does not rest on the FC.
-- The studs hold with only 2 mm of thread: enough for this light level by hand calculation. Measure the studs of the kit (at least 5.5 mm) and check them together with the other nylon screws.
+- The headless screws hold with 2.7 mm of thread on each side. Check them together with the other nylon screws.
 - The antenna lies flat, about 13 mm above the FC. Give the anchors the same orientation, and test the range while the drone turns by 360 degrees.
 - The cover no longer closes the FC, so the barometer tube **must** be there with this level. Compare the barometer with the propellers at rest and in hover.
 - BOOT button and USB-C of the FC stay reachable from the side.

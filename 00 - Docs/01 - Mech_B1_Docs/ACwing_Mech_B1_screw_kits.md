@@ -1,27 +1,35 @@
-# Mech B1 rev A: all screws from two kits
+# Mech B1 rev A: screws and what to buy
 
-State 2027-01-01, for Mech B1 rev A with the rev A boards.
+State 2027-01-02, for Mech B1 rev A with the rev A boards.
 Nothing has been printed or tested.
 
 ## 1. What to buy
 
-| Kit | Contents | Used for |
-|---|---|---|
-| **K1**, M2 stainless A2, 800 pieces: [screwsandmore.de](https://www.screwsandmore.de/it/m2-viti-brugola-set-800-pezzi-din-912-a2/912-2-box-2202) | DIN 912 M2 x 4, 6, 8, 10, 12 (40 each), 200 nuts, 200 washers, 200 spring washers | arms, arch feet, motors, plug clamp, flow board |
-| **K2**, M3 black nylon: [Adafruit 4685](https://www.adafruit.com/product/4685) | screws M3 x 4 (80), x 6 (80), x 10 (40), 120 nuts, female-female standoffs 6, 8, 10 (20 each) and 12 mm (10), male-female standoffs 6 (20) and 12 mm (10) | stack, GPS, guard, UWB option |
+On Amazon.it, chosen on 2027-01-02. Contents come from the product pages as a search engine shows them: **check contents, size variant and price before paying.**
 
-The contents come from the shop pages: check them before paying. Buy apart: FC grommets, threadlocker that is safe on PETG and nylon, an
-M2 and an M3 tap.
+| Article | Choose | Used for |
+|---|---|---|
+| [M3 nylon standoffs, female-female, 100 pieces](https://www.amazon.it/dp/B071VLNK37) | **12 mm**; for the indoor version also **8 mm** | between ESC and FC, UWB option / guard |
+| [M3 nylon set, 300 pieces](https://www.amazon.it/dp/B07BTJBZ4F) | - | 80 screws M3 x 10 and 80 nuts. Its standoffs are male-female: not used |
+| [M2 stainless set DIN 912, 410 pieces](https://www.amazon.it/dp/B0C1BF3RM8) | - | M2 x 6, 8, 10, 12 (30 each), 100 nuts, 100 washers, keys. Enough for one drone: 16 M2 x 6 each |
+| [FC grommets M3 x 4.6 mm, 24 pieces](https://www.amazon.it/dp/B0BZNWGVDS) | 4.6 mm high, not 6.6 or 8 | FC, with the printed spacer rings |
+| [Polyimide tape 10 mm](https://www.amazon.it/dp/B0F3X5ZZ9Q) | - | underside of the ESC |
+| [Vibra-Tite VC-3](https://www.amazon.it/dp/B008D6GHY6) | - | threadlocker. The maker names PE and PP, not PETG or nylon: try it on scrap first |
+
+**No taps.** The two M2 steel screws of the flow board form their own thread in the PETG. For the four nylon screws of the GPS turn any steel M3 screw of
+10 mm or more into the hole first and take it out again. Printed threads are no help at this size: the pitch of M3 is 0.5 mm, two or three layers.
+
+**If something is sold out:** M2 stainless A2, 800 pieces, [screwsandmore.de](https://www.screwsandmore.de/it/m2-viti-brugola-set-800-pezzi-din-912-a2/912-2-box-2072);
+M3 nylon set [Adafruit 4685](https://www.adafruit.com/product/4685) at Mouser or DigiKey: screws, nuts and standoffs in one box.
 
 | Pieces per drone | Outdoor | Indoor | UWB option |
 |---|---|---|---|
-| Nylon M3 x 10 / M3 x 6 / nut M3 | 16 / – / 4 | 16 / 4 / 4 | – |
-| Nylon standoff 12 mm / 8 mm | 4 / – | 4 / 4 | – |
-| Nylon standoff 12 mm, male-female | – | – | 4 |
+| Nylon M3 x 10 / nut M3 | 16 / 4 | 20 / 4, four of the screws cut to 6 mm | 4, heads cut off |
+| Nylon standoff 12 mm / 8 mm | 4 / – | 4 / 4 | 4 / – |
 | Steel M2 x 6 / x 8 / x 10 / x 12 | 16 / 2 / 2 / 6 | 16 / 2 / 2 / 4 | – |
 | Steel nut M2 and washer | 8 | 6 | – |
 
-One kit of each covers one outdoor and one indoor drone: 32 of 40 M3 x 10. Buy a second K2 for spares.
+One set of each M3 article covers two drones with the UWB option: 40 of 80 M3 x 10. For a second drone buy a second M2 set.
 
 ## 2. Check of the lengths
 
@@ -29,17 +37,21 @@ One kit of each covers one outdoor and one indoor drone: 32 of 40 M3 x 10. Buy a
 |---|---|---|
 | Arm and stack foot, M3 x 10, from below | arm 3.0 + plate 2.4 + foot 1.6 = 7.0 | nut 2.3: ends at 9.3 of 10 mm |
 | ESC, M3 x 10, from below | foot 3.8 + ESC 1.6 = 5.4 | 4.6 mm in the 12 mm standoff |
-| FC and cover, M3 x 10, from above | cover leg, FC and lower grommet flange = 6.9 | 3.1 mm in the standoff; both together 7.7 of 12 mm |
+| FC and cover, M3 x 10, from above | cover leg 2.25 + grommet with FC and ring 4.6 = 6.9 | 3.1 mm in the standoff; both together 7.7 of 12 mm |
 | GPS, M3 x 10 | cover 2.4 + board 1.0 = 3.4 | 6.6 mm in the arch, hole 8 mm |
 | Guard, M3 x 6 above and M3 x 10 below | guard 2.8 / arm lug 6.0 | 3.2 + 4.0 = 7.2 of the 8 mm standoff |
 | Outer arm, M2 x 12 | washer 0.3 + plate 2.4 + arm 6.5 + nut 1.6 | 10.8 of 12 mm |
 | Left arch feet, M2 x 10 | 0.3 + 3.0 + 2.4 + 1.6 | 7.3 of 10 mm |
 | Right side with the plug clamp | M2 x 12 with the arch foot, M2 x 10 without | nut in the clamp |
 | Flow board, M2 x 8 | cover 4.8 + board 1.0 | 2.2 mm in the core |
-| UWB level, male-female 12 mm, stud 6 mm | grommet and FC = 4.0 | 2.0 mm in the lower standoff |
-| UWB board and cover, M3 x 10 | cover leg 2.8 + board 1.0 = 3.8 | 6.2 mm in the upper standoff: check that the hole is that deep |
+| UWB level, M3 x 10 without head | grommet with FC and ring 4.6 | 2.7 mm in each standoff |
+| UWB board and cover, M3 x 10 | cover leg 2.25 + board 1.0 = 3.3 | 6.7 mm in the upper standoff; with the headless screw 9.4 of 12 mm |
 
-The model has pockets of 6.4 mm for nylon heads and 5.8 mm for nylon hexagons. **Measure the real kit before printing.**
+The model has pockets of 6.4 mm for nylon heads and 6.0 mm for nylon hexagons of 5.5 to 5.9 mm. **Measure heads, hexagons and the groove of the grommets before printing.**
+
+**Spacer rings of the grommets.** The groove of the grommets on sale is 1.5 mm wide, the FC 1.0 mm thick. Without the ring (0.5 mm, printed) the board rattles and the
+gyroscope measures it. Put the grommet into the FC, then the ring over its upper flange into the groove, above the board. If the groove measures something else, change
+the height of the ring to groove minus 1.0 mm.
 
 ## 3. Magnetic rule
 
@@ -51,7 +63,7 @@ The model has pockets of 6.4 mm for nylon heads and 5.8 mm for nylon hexagons. *
 
 ## 4. Threadlocker
 
-The steel nuts have no locking insert: threadlocker on each. Not the spring washers of the kit, they cut into the PETG.
+The steel nuts have no locking insert: threadlocker on each. Not the spring washers of a kit, they cut into the PETG.
 
 ## 5. The weak point: nylon holds the arms
 
