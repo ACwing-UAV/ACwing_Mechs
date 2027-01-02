@@ -1,0 +1,16 @@
+partdown 2
+part "Spacer ring for the FC grommet" {
+  material "PETG"
+  color "#24282d"
+  made by print(walls: 3, infill: 100)
+  // why: the FC is 1.0 mm thick and the groove of the grommet 1.5 mm wide. Without the ring the board rattles and the gyroscope measures it.
+  // Goes into the groove above the board. Two layers of 0.25 mm
+  param height: length = 0.5 in 0.2..0.8 "Groove of the grommet minus board: measure both"
+  param bore: length = 4.3 in 4.1..4.8 "Passes over the neck of the grommet"
+  param outer: length = 7 in 6..7.4 "Inside the free circle of 7.8 mm round the FC holes"
+  sketch ring_plan on xy { ring = circle(d: outer) - circle(d: bore) }
+  ring = extrude(ring_plan, height)
+  frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

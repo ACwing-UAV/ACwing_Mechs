@@ -38,8 +38,9 @@ part "Electronics cover" {
   static_port = cut(port_side, depth: 10)
 
   // Four legs press on the FC grommets; one M3 x 10 nylon screw per leg goes down into the 12 mm standoff
-  sketch leg_plan on xy(2.5) { legs = repeat(circle(d: 7.4), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
-  legs = extrude(leg_plan, roof_z - 2.5 - 0.2)
+  // Leg start above the FC bottom: board 1.0, spacer ring 0.5 and upper grommet flange 1.55
+  sketch leg_plan on xy(3.05) { legs = repeat(circle(d: 7.4), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
+  legs = extrude(leg_plan, roof_z - 3.05 - 0.2)
   sketch collar_plan on xy(4.4) { collars = repeat(circle(d: head_d + 2.2), at: [[c, c], [-c, c], [-c, -c], [c, -c]]) }
   collars = extrude(collar_plan, roof_z - 4.4 - 0.2)
   bores = hole(legs.start, at: [[c, c], [-c, c], [-c, -c], [c, -c]], d: 3.2)

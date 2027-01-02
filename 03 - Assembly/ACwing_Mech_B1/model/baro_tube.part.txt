@@ -6,7 +6,7 @@ part "Barometer tube (option UWB)" {
   // The cover has moved up with the UWB board: this tube does the work of its cup. Keeps propeller wake and light away from the barometer of the FC.
   // It does not touch the boards: the foam inside sticks out at both ends and seals
   sketch tube_plan on xy(0.8) { tube = circle(d: 7.4) - circle(d: 5.8) }
-  tube = extrude(tube_plan, 11)
+  tube = extrude(tube_plan, 11.6)
   frame bottom = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 0, 0.8], z: [0, 0, -1], x: [1, 0, 0])
 }
